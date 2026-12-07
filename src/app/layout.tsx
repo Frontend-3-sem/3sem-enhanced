@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         inter.variable,
       )}
     >
-      <body className="min-h-1vh min-h-full bg-[url(/assets/bg/pattern_bg.jpg)]">
+      <body className="min-h-1vh min-h-full">
         <TooltipProvider>
           <Loader>
             <main className="">{children}</main>

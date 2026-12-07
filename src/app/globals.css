@@ -165,5 +165,13 @@
 body {
   color: var(--text);
   font-family: var(--font-all);
-  background-color: var(--background);
+  --s: 10px; /* control the size*/
+  --line: var(--background);
+  --fill: #0b0b0b;
+
+  --g: #0000 45%, var(--line) 46% 56%, #0000 56%;
+  background:
+    linear-gradient(45deg, var(--g)),
+    linear-gradient(-45deg, var(--g)) var(--fill);
+  background-size: var(--s) calc(tan(45deg) * var(--s));
 }
