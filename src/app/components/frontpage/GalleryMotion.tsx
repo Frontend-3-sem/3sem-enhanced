@@ -155,9 +155,9 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                     key={current.src}
                     src={current.src}
                     alt={current.alt}
-                    width={current.width}
-                    height={current.height}
-                    className="h-full w-full object-cover"
+                    fill
+                    sizes="(min-width: 768px) 48rem, 100vw"
+                    className="object-cover"
                   />
 
                   <ArrowButton
@@ -178,7 +178,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                 <div className="flex flex-col gap-3 bg-black p-5">
                   <p className="font-bold uppercase">{current.title}</p>
                   <p className="opacity-70 mt-2">{current.text}</p>
-                  <div className="self-end">
+                  <div className="self-end mb-5">
                     <Button type="button" variant="primary" className="">
                       Read more
                     </Button>
