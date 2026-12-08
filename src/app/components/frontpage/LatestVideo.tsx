@@ -6,9 +6,19 @@ import { motion, AnimatePresence } from "motion/react";
 import ArrowButton from "../general/ArrowButton";
 
 const videos = [
-  "/assets/media/video-crowd.mp4",
-  "/assets/media/video-dj-crowd-2.mp4",
-  "/assets/media/video-dj-crowd1.mp4",
+  {
+    src: "/assets/media/video-crowd.mp4",
+    label: "Crowd dancing on the dance floor",
+  },
+  {
+    src: "/assets/media/video-dj-crowd-2.mp4",
+    label:
+      "DJ playing for a big crowd while colorful strobe lights are blinking.",
+  },
+  {
+    src: "/assets/media/video-dj-crowd1.mp4",
+    label: "DJ playing for a crowd. Occasional close ups of guests or dj.",
+  },
 ];
 
 function LatestVideo() {
@@ -29,8 +39,8 @@ function LatestVideo() {
           <div className="relative mx-auto mb-5 ">
             <AnimatePresence mode="wait">
               <motion.video
-                key={videos[index]}
-                src={videos[index]}
+                key={videos[index].src}
+                src={videos[index].src}
                 controls
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -54,6 +64,9 @@ function LatestVideo() {
               className="z-20 bg-black/50"
             />
           </div>
+          <p aria-live="polite" className="sr-only">
+            Video {index + 1} of {videos.length}: {videos[index].label}
+          </p>
         </div>
       </section>
     </>

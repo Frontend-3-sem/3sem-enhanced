@@ -12,7 +12,7 @@ const LogoXL = () => {
     <>
       <div className="flex flex-col items-center mx-auto">
         <div style={{ perspective: 900 }}>
-          <motion.div
+          <motion.h1
             initial={{ opacity: 0, rotateX: 80 }}
             animate={{
               opacity: [0, 0.1, 1],
@@ -28,11 +28,11 @@ const LogoXL = () => {
               width={500}
               height={500}
               src="/nightclub_logo.svg"
-              alt="Nightclub Logo"
+              alt="Nightclub"
               loading="eager"
               className={`h-auto ${sizes}`}
             />
-          </motion.div>
+          </motion.h1>
         </div>
         <motion.div
           initial={{ opacity: 0, y: -30 }}
@@ -44,7 +44,7 @@ const LogoXL = () => {
             width={500}
             height={500}
             src="/tagline.svg"
-            alt="Tagline"
+            alt="Have a good time"
             loading="eager"
             className={`h-auto mt-3 ${sizes}`}
           />
@@ -52,7 +52,7 @@ const LogoXL = () => {
             width={500}
             height={500}
             src="/assets/bottom_line.png"
-            alt="Neon pink line"
+            alt=""
             loading="eager"
             className={`h-auto mt-2 ${sizes}`}
           />

@@ -16,8 +16,8 @@ const BurgerMenu = () => {
       <div className="group md:hidden">
         <button
           type="button"
-          popoverTarget="my-popover"
-          aria-label="Open menu"
+          popoverTarget="burger-popover"
+          aria-label="Menu"
           className="relative cursor-pointer flex items-center size-7 justify-center [anchor-name:--burger] group-has-[:popover-open]:opacity-0"
         >
           <svg
@@ -36,13 +36,13 @@ const BurgerMenu = () => {
 
         <div
           ref={popoverRef}
-          id="my-popover"
+          id="burger-popover"
           popover="auto"
           className="fixed bg-transparent text-white inset-0 w-full h-full m-0 md:hidden backdrop:bg-black/90"
         >
           <button
             type="button"
-            popoverTarget="my-popover"
+            popoverTarget="burger-popover"
             popoverTargetAction="hide"
             aria-label="Close menu"
             className="fixed right-12 top-8 flex size-7 cursor-pointer items-center justify-center hover:text-accent1"
@@ -67,6 +67,7 @@ const BurgerMenu = () => {
                 <Link
                   href={href}
                   onClick={() => popoverRef.current?.hidePopover()}
+                  aria-current={isActivePath(href) ? "page" : undefined}
                   className={isActivePath(href) ? "text-accent1" : "text-white"}
                 >
                   <span>{name}</span>

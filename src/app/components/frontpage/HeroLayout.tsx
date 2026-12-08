@@ -8,8 +8,8 @@ import Image from "next/image";
 import { motion, MotionConfig } from "motion/react";
 
 const heroSwitcher = [
-  { url: "/assets/bg/header_bg_1.jpg", alt: "header 1" },
-  { url: "/assets/bg/header_bg_2.jpg", alt: "header 2" },
+  { url: "/assets/bg/header_bg_1.jpg", alt: "" },
+  { url: "/assets/bg/header_bg_2.jpg", alt: "" },
 ];
 
 function Hero() {

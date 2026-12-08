@@ -10,6 +10,7 @@ const Logo = () => {
     <>
       <Link
         href="/"
+        aria-label="Night Club, home"
         className="block w-57 uppercase md:py-4 hover:scale-98 focus:outline-accent1 focus:scale-98"
       >
         <div className="font-bold md:text-[38px] text-[32px] trim">

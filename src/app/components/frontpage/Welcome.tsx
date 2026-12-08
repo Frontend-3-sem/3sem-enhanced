@@ -66,10 +66,13 @@ function WelcomeHover({
   const isTouch = useIsTouch();
   const [inView, setInView] = useState(false);
   return (
-    <motion.section
+    <motion.article
+      tabIndex={0}
+      aria-labelledby={`welcome-${title}`}
       className="group relative overflow-hidden"
       initial="rest"
       whileHover="hover"
+      whileFocus="hover"
       onViewportEnter={() => setInView(true)}
       onViewportLeave={() => setInView(false)}
       viewport={{ amount: 0.6 }}
@@ -146,13 +149,13 @@ function WelcomeHover({
           {text}
         </motion.p>
       </motion.div>
-    </motion.section>
+    </motion.article>
   );
 }
 
 function WelcomeCard() {
   return (
-    <SectionGeneral title="Welcome in nightclub">
+    <SectionGeneral title="Welcome to Night Club">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center mx-auto">
         {images.map((img) => (
           <WelcomeHover

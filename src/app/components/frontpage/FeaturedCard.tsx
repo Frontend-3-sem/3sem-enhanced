@@ -68,7 +68,7 @@ const FeaturedCard = ({
           >
             <Button
               href={`/booking?eventId=${id}`}
-              type=""
+              aria-label={`Book now for ${title}`}
               variant="gradient"
               className="absolute block"
             >
