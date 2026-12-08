@@ -7,8 +7,10 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  thumbLabel,
+  valueText,
   ...props
-}: SliderPrimitive.Root.Props) {
+}: SliderPrimitive.Root.Props & { thumbLabel?: string; valueText?: string }) {
   const _values = Array.isArray(value)
     ? value
     : Array.isArray(defaultValue)
@@ -40,6 +42,8 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
+            aria-label={thumbLabel}
+            aria-valuetext={valueText}
             className="block size-4 shrink-0 rounded-2xl bg-text shadow-md ring-1 ring-accent1/10 select-none transition-[background-color,box-shadow,scale] duration-200 hover:cursor-pointer hover:bg-accent1 hover:ring-4 hover:ring-accent1/30 has-[:focus-visible]:bg-accent1 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent1/50 has-[:focus-visible]:scale-125 data-disabled:pointer-events-none data-disabled:opacity-50"
           />
         ))}

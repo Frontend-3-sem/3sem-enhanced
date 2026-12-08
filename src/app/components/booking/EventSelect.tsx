@@ -9,7 +9,13 @@ import {
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
 
-const EventSelect = ({ value, onSelectChange, events }) => {
+const EventSelect = ({
+  value,
+  onSelectChange,
+  events,
+  describedBy,
+  invalid,
+}) => {
   return (
     <>
       <Select
@@ -27,6 +33,9 @@ const EventSelect = ({ value, onSelectChange, events }) => {
       >
         <SelectTrigger
           aria-label="Event"
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          aria-required="true"
           className="w-full border border-text focus:outline-0 hover:border-accent1 focus:border-accent1 rounded-none text-(length:--fluid-p)"
         >
           <SelectValue placeholder="Choose Event" />
@@ -41,6 +50,7 @@ const EventSelect = ({ value, onSelectChange, events }) => {
                 className="focus:border-accent1 rounded-none"
                 key={event.id}
                 value={event.id}
+                label={event.title}
               >
                 <div className="hover:cursor-pointer pb-4">
                   <p className="hover:text-accent1">{event.title}</p>

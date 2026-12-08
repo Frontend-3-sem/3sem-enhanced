@@ -53,11 +53,11 @@ async function EventContent({ id }: { id: string }) {
       <PageHeader title={event.title} />
       <div className="page-grid py-12 lg:py-24">
         <Image
-          width={event.asset.width}
-          height={event.asset.height}
+          width={event.heroAsset.width}
+          height={event.heroAsset.height}
           loading="eager"
           src={`${process.env.NEXT_PUBLIC_API_URL}${event.heroAsset.url}`}
-          alt={event.asset.alt}
+          alt={event.heroAsset.alt}
           className="w-full aspect-21/8 object-top object-cover"
         />
         <div className="mt-10">
@@ -78,6 +78,7 @@ async function EventContent({ id }: { id: string }) {
           date={formatDate(event.date)}
           time={formatTime(event.date)}
           open={formatTime(event.doorsOpen)}
+          start={formatTime(event.date)}
           location={event.location}
           description={event.description}
         />

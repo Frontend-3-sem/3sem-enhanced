@@ -46,24 +46,30 @@ const FetchEvents = async ({ page }) => {
           />
         ))}
       </div>
-      <div className="flex justify-center gap-6 mt-12">
+      <nav aria-label="Pagination" className="flex justify-center gap-6 mt-12">
         {page > 1 && (
           <ArrowButton href={`?page=${page - 1}`} variant="leftLink" />
         )}
         <div className="flex justify-center gap-6 items-center">
           <Link
+            aria-label="Page 1"
+            aria-current={page === 1 ? "page" : undefined}
             className={` m-0 hover:underline ${page === 1 ? "underline" : ""}`}
             href={`?page=1`}
           >
             1
           </Link>
           <Link
+            aria-label="Page 2"
+            aria-current={page === 2 ? "page" : undefined}
             className={`hover:underline m-0 ${page === 2 ? "underline" : ""}`}
             href={`?page=2`}
           >
             2
           </Link>
           <Link
+            aria-label="Page 3"
+            aria-current={page === 3 ? "page" : undefined}
             className={`hover:underline m-0 ${page === 3 ? "underline" : ""}`}
             href={`?page=3`}
           >
@@ -73,7 +79,7 @@ const FetchEvents = async ({ page }) => {
         {page < totalPages && (
           <ArrowButton href={`?page=${page + 1}`} variant="rightLink" />
         )}
-      </div>
+      </nav>
     </>
   );
 };
