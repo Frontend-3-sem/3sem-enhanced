@@ -89,13 +89,18 @@ const BookingForm = ({ events, tables, reservations }) => {
       </section>
       {/* AI hjælp til Aria labels og kobling til fejlmeddelelser */}
       <section className="page-grid py-12 lg:py-16">
-        <h2 id="bookingh1" className="pt-16 pb-8 w-2/3">
+        <h2 id="booking-heading" className="pt-16 pb-8 w-2/3">
           Book a Table
         </h2>
-        <form className="w-full" action={postBookingAction}>
+        <form
+          aria-labelledby="booking-heading"
+          className="w-full"
+          action={postBookingAction}
+        >
           <div className="grid grid-cols-2 w-full gap-3">
             <div>
               <input
+                aria-required="true"
                 aria-label="Your name"
                 aria-invalid={!!state.fieldErrors?.name?.[0]}
                 aria-describedby={
@@ -116,6 +121,7 @@ const BookingForm = ({ events, tables, reservations }) => {
             </div>
             <div>
               <input
+                aria-required="true"
                 aria-label="Your Email"
                 aria-invalid={!!state.fieldErrors?.email?.[0]}
                 aria-describedby={
@@ -134,39 +140,47 @@ const BookingForm = ({ events, tables, reservations }) => {
                 </p>
               )}
             </div>
-            <Tooltip>
-              <TooltipTrigger>
-                <div>
-                  <input
-                    aria-label="Table number"
-                    aria-invalid={!!state.fieldErrors?.table?.[0]}
-                    aria-describedby={
-                      state.fieldErrors?.table?.[0] ? "table-error" : undefined
-                    }
-                    type="number"
-                    name="table"
-                    placeholder="Table number"
-                    onChange={handleChange}
-                    value={formFields.table}
-                    className="p-4 w-full border border-text focus:outline-0 focus:border-accent1 hover:cursor-not-allowed"
-                    readOnly
-                  />
-
-                  {state.fieldErrors?.table?.[0] && (
-                    <p id="table-error" className="mt-2 text-accent1 text-left">
-                      {state.fieldErrors.table[0]}
-                    </p>
-                  )}
-                </div>
-              </TooltipTrigger>
-              <TooltipContent align="start">
-                <p className="text-background px-2 py-1">
-                  Please choose a table above
+            <div>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <input
+                      aria-required="true"
+                      aria-label="Table number"
+                      aria-invalid={!!state.fieldErrors?.table?.[0]}
+                      aria-describedby={
+                        state.fieldErrors?.table?.[0]
+                          ? "table-error"
+                          : undefined
+                      }
+                      type="number"
+                      name="table"
+                      placeholder="Table number"
+                      onChange={handleChange}
+                      value={formFields.table}
+                      className="p-4 w-full border border-text focus:outline-0 focus:border-accent1 hover:cursor-not-allowed"
+                      readOnly
+                    />
+                  }
+                />
+                <TooltipContent align="start">
+                  <p className="text-background px-2 py-1">
+                    Please choose a table above
+                  </p>
+                </TooltipContent>
+              </Tooltip>
+              <p id="table-hint" className="sr-only">
+                Choose a table in the table overview above
+              </p>
+              {state.fieldErrors?.table?.[0] && (
+                <p id="table-error" className="mt-2 text-accent1 text-left">
+                  {state.fieldErrors.table[0]}
                 </p>
-              </TooltipContent>
-            </Tooltip>
+              )}
+            </div>
             <div>
               <input
+                aria-required="true"
                 aria-label="Number of guests"
                 aria-invalid={!!state.fieldErrors?.guests?.[0]}
                 aria-describedby={
@@ -191,20 +205,25 @@ const BookingForm = ({ events, tables, reservations }) => {
                 events={events}
                 value={formFields.eventId}
                 onSelectChange={handleSelect}
+                describedBy={
+                  state.fieldErrors?.eventId?.[0] ? "event-error" : undefined
+                }
+                invalid={!!state.fieldErrors?.eventId?.[0]}
               />
               {showEventHint && !formFields.eventId && (
-                <p className="mt-2 text-accent1">
+                <p role="alert" className="mt-2 text-accent1">
                   Please choose an event before you pick a table.
                 </p>
               )}
               {state.fieldErrors?.eventId?.[0] && (
-                <p className="mt-2 text-accent1">
+                <p id="event-error" className="mt-2 text-accent1">
                   {state.fieldErrors.eventId[0]}
                 </p>
               )}{" "}
             </div>
             <div>
               <input
+                aria-required="true"
                 aria-label="Your phone number"
                 aria-invalid={!!state.fieldErrors?.phone?.[0]}
                 aria-describedby={
@@ -244,14 +263,13 @@ const BookingForm = ({ events, tables, reservations }) => {
               )}
             </div>
             <div className="col-span-2 grid grid-cols-2 w-full items-center">
-              {state?.message && (
-                <p
-                  role="status"
-                  className={`${state.success ? "text-text" : "text-accent1"}`}
-                >
-                  {state.message}
-                </p>
-              )}
+              <p
+                role="status"
+                className={`${state.success ? "text-text" : "text-accent1"}`}
+              >
+                {state.message}
+              </p>
+
               <Button type="submit" className="col-start-2 justify-self-end">
                 {isPending ? "Reserving" : "Reserve"}
               </Button>

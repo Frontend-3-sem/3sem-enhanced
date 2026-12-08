@@ -31,7 +31,7 @@ const postBooking = async (previousState, formData) => {
       if (response.status === 400) {
         return {
           success: false,
-          message: `Table ${bookingData.table} is not big enough for this many guests. Please choose another table.`,
+          message: `There was an issue with your reservation. Please check your information.`,
         };
       }
       const body = await response.text();

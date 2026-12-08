@@ -19,7 +19,7 @@ const TableElement = ({
       onLockedClick();
       return;
     }
-    onTableSelect(tableId, "bookingh1");
+    onTableSelect(tableId, "booking-heading");
   }
   return (
     <>
@@ -27,7 +27,7 @@ const TableElement = ({
         className={`stackcontainer  ${locked || reserved ? "cursor-default" : "cursor-pointer focus:scale-96 focus:outline-0 focus:underline focus:decoration-accent1 focus:underline-offset-4 hover:scale-98 hover:underline hover:decoration-accent1 hover:underline-offset-4"} ${locked ? "opacity-50" : ""}`}
         onClick={handleClick}
         disabled={reserved}
-        aria-label={`Table ${tableId}, ${capacity} seats${reserved ? ", reserved" : ""}`}
+        aria-label={`Table ${tableId}, ${capacity} seats${reserved ? ", reserved" : ""}${locked && !reserved ? ", choose an event first" : ""}`}
         aria-pressed={reserved ? undefined : isSelected}
         aria-disabled={locked}
       >
@@ -35,7 +35,7 @@ const TableElement = ({
           width={300}
           height={200}
           src={`/assets/table/table${capacity}.svg`}
-          alt={`Table ${tableId}`}
+          alt=""
           className={`stackitem h-full w-auto place-self-center ${className} ${reserved ? "opacity-35" : ""}`}
         ></Image>
         <p
@@ -48,7 +48,7 @@ const TableElement = ({
             width={300}
             height={200}
             src={`/assets/table/reserved.svg`}
-            alt="This table is reserved"
+            alt=""
             className={`stackitem h-full w-4/5 place-self-center z-10`}
           ></Image>
         )}
