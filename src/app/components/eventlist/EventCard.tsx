@@ -3,12 +3,11 @@
 // Next
 import Image from "next/image";
 import Button from "../general/Button";
-import Link from "next/link";
 
 // Components
 
 const EventCard = ({
-  id,
+  slug,
   w,
   h,
   src,
@@ -40,7 +39,7 @@ const EventCard = ({
           </div>
           <p className="text-subtle-text mb-8 lg:mb-16">{description}</p>
           <div className="flex justify-end">
-            <Button className="" variant="primary" href={`/eventpage/${id}`}>
+            <Button className="" variant="primary" href={`/event/${slug}`}>
               Read More
             </Button>
           </div>
