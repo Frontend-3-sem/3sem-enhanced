@@ -11,6 +11,7 @@ import { useState } from "react";
 import Button from "../general/Button";
 
 const FeaturedCard = ({
+  slug,
   w,
   h,
   src,
@@ -67,7 +68,7 @@ const FeaturedCard = ({
             transition={{ duration: 0.4 }}
           >
             <Button
-              href={`/booking?eventId=${id}`}
+              href={`/booking?eventId=${id}&event=${slug}`}
               aria-label={`Book now for ${title}`}
               variant="gradient"
               className="absolute block"

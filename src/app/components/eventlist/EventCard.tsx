@@ -3,12 +3,11 @@
 // Next
 import Image from "next/image";
 import Button from "../general/Button";
-import Link from "next/link";
 
 // Components
 
 const EventCard = ({
-  id,
+  slug,
   w,
   h,
   src,
