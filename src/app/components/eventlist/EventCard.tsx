@@ -42,7 +42,7 @@ const EventCard = ({
             <Button
               className=""
               variant="primary"
-              href={`/eventpage/${id}`}
+              href={`/event/${slug}`}
               aria-label={`Read more about ${title}`}
             >
               Read More
