@@ -26,8 +26,8 @@ const Footer = () => {
           </div>
           <div>
             <h3 className="text-accent1">Opening hours</h3>
-            <p className="mt-6">WED - THU: 10:30 PM TO 3:00 AM</p>
-            <p className="mt-4">SAT - SUN: 11:00 PM TO 5:00 AM</p>
+            <p className="mt-6">WED - THU : 22:30 - 03:00</p>
+            <p className="mt-4">SAT - SUN : 23:00 - 05:00</p>
           </div>
         </div>
         <div className="hidden md:grid lg:grid-cols-2 lg:gap-6">
@@ -81,7 +81,7 @@ const Footer = () => {
       </div>
       <div className="flex flex-col items-center md:flex-row md:justify-between mt-12 mb-4">
         <div className="hidden md:inline-block">
-          <p className="text-subtle">NightClub - All Rights Reserved</p>
+          <p className="text-subtle">Night Club - All Rights Reserved</p>
         </div>
         <div className="flex flex-col items-center justify-center">
           <p>Stay connected with us</p>
@@ -92,10 +92,10 @@ const Footer = () => {
           </div>
         </div>
         <div className="md:hidden flex flex-col items-center mt-6 mb-4">
-          <p className="text-subtle">NightClub</p>
+          <p className="text-subtle">Night Club</p>
           <p className="text-subtle">All Rights Reserved</p>
         </div>
-        <p className="text-subtle">Copyright © NightClub</p>
+        <p className="text-subtle">Copyright © Night Club</p>
       </div>
     </footer>
   );

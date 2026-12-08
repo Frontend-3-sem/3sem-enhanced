@@ -56,7 +56,7 @@ async function EventContent({ id }: { id: string }) {
           width={event.asset.width}
           height={event.asset.height}
           loading="eager"
-          src="/assets/content-img/event-hero.png"
+          src={`${process.env.NEXT_PUBLIC_API_URL}${event.heroAsset.url}`}
           alt={event.asset.alt}
           className="w-full aspect-21/8 object-top object-cover"
         />
