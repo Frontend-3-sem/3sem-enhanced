@@ -18,7 +18,7 @@ const Newsletter = () => {
     if (state.success) setFormFields(initialEmail);
   }, [state]);
 
-  function handleClick(event) {
+  function handleChange(event) {
     const { name, value } = event.target;
 
     setFormFields((currentFields) => ({
@@ -30,12 +30,18 @@ const Newsletter = () => {
     <>
       <section className="page-grid py-12 lg:py-24">
         <div className="flex flex-col items-center">
-          <h3 className="my-6">Want the latest Night Club news?</h3>
+          <h3 id="newsletter-heading" className="my-6">
+            Want the latest Night Club news?
+          </h3>
           <p>
             Subscribe to our newsletter and never miss an
-            <span className="text-accent1">event</span>
+            <span className="text-accent1"> event</span>
           </p>
-          <form className="pt-16 " action={postNewslettersAction}>
+          <form
+            aria-labelledby="newsletter-heading"
+            className="pt-16 "
+            action={postNewslettersAction}
+          >
             <div className="md:flex gap-8">
               <div className="border-b-2 h-12 flex items-center min-w-sm mb-10 md:mb-0">
                 <input
@@ -43,8 +49,16 @@ const Newsletter = () => {
                   name="email"
                   placeholder="Enter Your Email"
                   value={formFields.email}
-                  onChange={handleClick}
+                  onChange={handleChange}
                   className="p-2 w-full focus:p-2"
+                  aria-label="Your email"
+                  aria-required="true"
+                  aria-invalid={!!state.fieldErrors?.email?.[0]}
+                  aria-describedby={
+                    state.fieldErrors?.email?.[0]
+                      ? "newsletter-email-error"
+                      : undefined
+                  }
                 />
               </div>
               <Button type="submit" className="">
@@ -52,15 +66,15 @@ const Newsletter = () => {
               </Button>
             </div>
             {state.fieldErrors?.email?.[0] && (
-              <p>{state.fieldErrors.email[0]}</p>
+              <p id="newsletter-email-error">{state.fieldErrors.email[0]}</p>
             )}
-            {state?.message && (
-              <p
-                className={`${state.success ? "text-text" : "text-accent1"} mt-6`}
-              >
-                {state.message}
-              </p>
-            )}
+
+            <p
+              role="status"
+              className={`${state.success ? "text-text" : "text-accent1"} mt-6`}
+            >
+              {state.message}
+            </p>
           </form>
         </div>
       </section>

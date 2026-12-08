@@ -1,20 +1,34 @@
 // Utils
 
 // Next
+import { useId } from "react";
 
 // Components
 
-const SectionGeneral = ({ title, children, className = "" }) => {
+const SectionGeneral = ({
+  title,
+  children,
+  className = "",
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) => {
+  const headingId = useId();
   return (
-    <>
-      <section className={`${className}  page-grid py-12 lg:py-24`}>
-        <div className="w-fit justify-self-center items-center flex flex-col mb-16">
-          <h2>{title}</h2>
-          <span className="bg-linear-(--gradient-line) h-0.5 w-40 md:w-50 lg:w-60 mt-8"></span>
-        </div>
-        {children}
-      </section>
-    </>
+    <section
+      aria-labelledby={headingId}
+      className={`${className}  page-grid py-12 lg:py-24`}
+    >
+      <div className="w-fit justify-self-center items-center flex flex-col mb-16">
+        <h2 id={headingId}>{title}</h2>
+        <span
+          aria-hidden="true"
+          className="bg-linear-(--gradient-line) h-0.5 w-40 md:w-50 lg:w-60 mt-8"
+        ></span>
+      </div>
+      {children}
+    </section>
   );
 };
 

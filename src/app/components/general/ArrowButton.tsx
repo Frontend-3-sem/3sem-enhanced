@@ -1,5 +1,4 @@
 "use client";
-import { p } from "motion/react-client";
 import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import Link from "next/link";
 

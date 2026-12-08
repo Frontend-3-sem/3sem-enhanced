@@ -66,6 +66,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
         whileHover="hover"
         whileFocus="hover"
         onClick={open}
+        aria-haspopup="dialog"
       >
         <motion.div
           className="h-full"
@@ -175,7 +176,10 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                   <span className="absolute inset-0 border-accent1 border-b z-10 pointer-events-none" />
                   <div className="absolute aspect-square h-12 bottom-0 right-0 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
                 </div>
-                <div className="flex flex-col gap-3 bg-black p-5">
+                <div
+                  className="flex flex-col gap-3 bg-black p-5"
+                  aria-live="polite"
+                >
                   <p className="font-bold uppercase">{current.title}</p>
                   <p className="opacity-70 mt-2">{current.text}</p>
                   <div className="self-end mb-5">

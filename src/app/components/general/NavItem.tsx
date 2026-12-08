@@ -5,10 +5,12 @@
 import { useActivePath, navigation } from "@/app/helper";
 import { motion } from "motion/react";
 import { useState } from "react";
+import Link from "next/link";
 
 // Components
 import Logo from "./Logo";
 import BurgerMenu from "@/app/components/general/BurgerMenu";
+const MotionLink = motion.create(Link);
 
 const SquareBefore =
   "before:content-[''] before:absolute before:top-0 before:left-0 before:h-8 md:before:h-1/2 before:aspect-square before:bg-accent1 before:[clip-path:polygon(0%_0%,100%_0%,0%_100%)]";
@@ -44,7 +46,7 @@ const AnimationLink = ({
 
   return (
     <li>
-      <motion.a
+      <MotionLink
         initial="initial"
         whileHover={active ? undefined : "hover"}
         whileFocus={active ? undefined : "hover"}
@@ -53,9 +55,11 @@ const AnimationLink = ({
         onFocus={() => setHovered(href)}
         onBlur={() => setHovered(null)}
         href={href}
+        aria-current={active ? "page" : undefined}
         className={`focus:outline-0 relative block overflow-hidden bg-background whitespace-nowrap ${active ? "text-accent1" : "text-white"}`}
       >
-        <div>
+        <span className="sr-only">{children}</span>
+        <div aria-hidden="true">
           {letters.map((c, index) => {
             return (
               <motion.span
@@ -76,7 +80,7 @@ const AnimationLink = ({
             );
           })}
         </div>
-        <div className="absolute inset-0 text-accent1">
+        <div aria-hidden="true" className="absolute inset-0 text-accent1">
           {letters.map((c, index) => {
             return (
               <motion.span
@@ -97,7 +101,7 @@ const AnimationLink = ({
             );
           })}
         </div>
-      </motion.a>
+      </MotionLink>
 
       {/* AI-foreslået: samme layoutId i alle links, så Motion glider linjen mellem dem */}
 
@@ -122,6 +126,7 @@ export function NavItem() {
   const [hovered, setHovered] = useState<string | null>(null);
   return (
     <nav
+      aria-label="Main menu"
       className={`${SquareBefore} ${SquareAfter} relative flex w-full items-center justify-between gap-8 border border-accent1 px-12 py-5 md:py-1 lg:px-24 xl:px-40`}
     >
       <Logo />

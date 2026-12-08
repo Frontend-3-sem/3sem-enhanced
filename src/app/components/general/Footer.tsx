@@ -26,8 +26,18 @@ const Footer = () => {
           </div>
           <div>
             <h3 className="text-accent1">Opening hours</h3>
-            <p className="mt-6">WED - THU : 22:30 - 03:00</p>
-            <p className="mt-4">SAT - SUN : 23:00 - 05:00</p>
+            <p className="mt-6">
+              <span aria-hidden="true">WED - THU : 22:30 - 03:00</span>
+              <span className="sr-only">
+                Wednesday to Thursday, 22:30 to 03:00
+              </span>
+            </p>
+            <p className="mt-4">
+              <span aria-hidden="true">SAT - SUN : 23:00 - 05:00</span>
+              <span className="sr-only">
+                Saturday to Sunday, 23:00 to 05:00
+              </span>
+            </p>
           </div>
         </div>
         <div className="hidden md:grid lg:grid-cols-2 lg:gap-6">
@@ -39,7 +49,7 @@ const Footer = () => {
                   width={100}
                   height={100}
                   src="/assets/content-img/recent_post1.jpg"
-                  alt="Article thumbnail"
+                  alt=""
                   className="h-full"
                 ></Image>
               }
@@ -53,7 +63,7 @@ const Footer = () => {
                   width={100}
                   height={100}
                   src="/assets/content-img/recent_post2.jpg"
-                  alt="Article thumbnail"
+                  alt=""
                   className="h-full"
                 ></Image>
               }
@@ -86,9 +96,36 @@ const Footer = () => {
         <div className="flex flex-col items-center justify-center">
           <p>Stay connected with us</p>
           <div className="flex gap-6 justify-center mt-4">
-            <FaFacebookF className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
-            <FaXTwitter className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
-            <FaInstagram className="hover:text-accent1 hover:border-accent1 hover:cursor-pointer border-solid border-2 border-text size-10 p-2" />
+            <a
+              href="https://www.facebook.com/"
+              aria-label="Night Club on Facebook"
+              className="hover:text-accent1 focus:text-accent1"
+            >
+              <FaFacebookF
+                aria-hidden="true"
+                className="hover:border-accent1 border-solid border-2 border-text size-10 p-2"
+              />
+            </a>
+            <a
+              href="https://www.x.com/"
+              aria-label="Night Club on X"
+              className="hover:text-accent1 focus:text-accent1"
+            >
+              <FaXTwitter
+                aria-hidden="true"
+                className="hover:border-accent1 border-solid border-2 border-text size-10 p-2"
+              />
+            </a>
+            <a
+              href="https://www.instagram.com/"
+              aria-label="Night Club on Instagram"
+              className="hover:text-accent1 focus:text-accent1"
+            >
+              <FaInstagram
+                aria-hidden="true"
+                className="hover:border-accent1 border-solid border-2 border-text size-10 p-2"
+              />
+            </a>
           </div>
         </div>
         <div className="md:hidden flex flex-col items-center mt-6 mb-4">
