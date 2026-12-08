@@ -1,18 +1,30 @@
 "use client";
 // Utils
-import { color, hover, motion } from "motion/react";
-import { linearGradient } from "motion/react-client";
+import { motion } from "motion/react";
+
+import Link from "next/link";
+import { ReactNode } from "react";
 // Next
 
 // Components
 
+const MotionLink = motion.create(Link);
+type ButtonProps = {
+  children: ReactNode;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "secondary" | "gradient";
+  href?: string;
+  [key: string]: any;
+};
 const Button = ({
-  className,
-  type,
+  className = "",
+  type = "button",
   children,
   variant = "primary",
-  href = "",
-}) => {
+  href,
+  ...props
+}: ButtonProps) => {
   // AI brugt som sparringspartner og tutor til implementering og forståelse af varianter og motion
   const baseStyles =
     "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit py-3 px-6 h-auto cursor-pointer";
@@ -46,20 +58,18 @@ const Button = ({
   };
 
   const buttonClasses = `${baseStyles} ${variants[variant]}`;
-  return (
-    <motion.a
-      variants={animations[variant]}
-      initial="rest"
-      animate="rest"
-      whileHover="hover"
-      whileFocus="hover"
-      transition={{
-        duration: 0.4,
-      }}
-      className={`${buttonClasses} ${className}`}
-      href={href}
-      type={type}
-    >
+  const motionProps = {
+    variants: animations[variant],
+    initial: "rest",
+    animate: "rest",
+    whileHover: "hover",
+    whileFocus: "hover",
+    transition: { duration: 0.4 },
+    className: `${buttonClasses} ${className}`,
+  };
+
+  const content = (
+    <>
       {children}
       {variant === "primary" && (
         <>
@@ -97,7 +107,21 @@ const Button = ({
           />
         </>
       )}
-    </motion.a>
+    </>
+  );
+  if (href) {
+    return (
+      <MotionLink href={href} {...motionProps} {...props}>
+        {content}
+      </MotionLink>
+    );
+  }
+
+  return (
+    <motion.button type={type} {...motionProps} {...props}>
+      {content}
+    </motion.button>
   );
 };
+
 export default Button;

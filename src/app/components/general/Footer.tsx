@@ -22,12 +22,12 @@ const Footer = () => {
           <div className="mt-16 mb-12">
             <h3 className=" text-accent1">Location</h3>
             <p className="mt-6">Kompagnistræde 278</p>
-            <p className="mt-4">1265 Købehavn K</p>
+            <p className="mt-4">1265 København K</p>
           </div>
           <div>
             <h3 className="text-accent1">Opening hours</h3>
-            <p className="mt-6">WED - THU 10:30 PMTO 3 AM</p>
-            <p className="mt-4">SAT - SUN: 11 PM TO 5 AM</p>
+            <p className="mt-6">WED - THU : 22:30 - 03:00</p>
+            <p className="mt-4">SAT - SUN : 23:00 - 05:00</p>
           </div>
         </div>
         <div className="hidden md:grid lg:grid-cols-2 lg:gap-6">
@@ -95,7 +95,7 @@ const Footer = () => {
           <p className="text-subtle">Night Club</p>
           <p className="text-subtle">All Rights Reserved</p>
         </div>
-        <p className="text-subtle">Copyright © NightClub</p>
+        <p className="text-subtle">Copyright © Night Club</p>
       </div>
     </footer>
   );

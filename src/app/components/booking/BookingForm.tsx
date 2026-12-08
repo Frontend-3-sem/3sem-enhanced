@@ -153,7 +153,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                   />
 
                   {state.fieldErrors?.table?.[0] && (
-                    <p id="table-error" className="mt-2 text-accent1">
+                    <p id="table-error" className="mt-2 text-accent1 text-left">
                       {state.fieldErrors.table[0]}
                     </p>
                   )}

@@ -38,7 +38,6 @@ const EventId = ({
           </div>
 
           <Button
-            type=""
             href={`/booking?eventId=${id}`}
             className=""
             variant="gradient"
