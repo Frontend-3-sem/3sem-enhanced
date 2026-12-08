@@ -27,7 +27,7 @@ const Button = ({
 }: ButtonProps) => {
   // AI brugt som sparringspartner og tutor til implementering og forståelse af varianter og motion
   const baseStyles =
-    "focus:outline-0 font-medium text-base uppercase tracking-[0.2em] w-fit py-3 px-6 h-auto cursor-pointer";
+    "focus:outline-0 font-medium text-sm md:text-base uppercase tracking-[0.2em] w-fit py-2 md:py-3 px-4 md:px-6 h-auto cursor-pointer";
 
   const shine =
     "relative before:absolute before:-inset-[2px] before:border-2 before:border-text before:mask-(--corner-shine)";
