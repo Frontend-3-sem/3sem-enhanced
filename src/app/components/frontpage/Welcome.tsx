@@ -5,10 +5,11 @@
 // Next
 import { motion } from "motion/react";
 import Image from "next/image";
+import { useState } from "react";
+import { useEffect } from "react";
 
 // Components
 import SectionGeneral from "../general/SectionGeneral";
-import { Corners } from "../general/Corners";
 
 const images = [
   {
@@ -37,6 +38,16 @@ const images = [
   },
 ];
 
+function useIsTouch() {
+  const [isTouch, setIsTouch] = useState(false);
+  useEffect(() => {
+    setIsTouch(
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches,
+    );
+  }, []);
+  return isTouch;
+}
+
 function WelcomeHover({
   src,
   alt,
@@ -52,11 +63,17 @@ function WelcomeHover({
   icon: string;
   iconAlt: string;
 }) {
+  const isTouch = useIsTouch();
+  const [inView, setInView] = useState(false);
   return (
     <motion.section
       className="group relative overflow-hidden"
       initial="rest"
       whileHover="hover"
+      onViewportEnter={() => setInView(true)}
+      onViewportLeave={() => setInView(false)}
+      viewport={{ amount: 0.6 }}
+      animate={isTouch && inView ? "scroll" : "rest"}
     >
       <Image src={src} width={458} height={573} alt={alt} />
       <motion.div
@@ -64,20 +81,48 @@ function WelcomeHover({
         variants={{
           rest: { opacity: 0 },
           hover: { opacity: 1 },
+          scroll: { opacity: 1 },
         }}
         transition={{ duration: 0.4 }}
       ></motion.div>
       <motion.span
         className="absolute inset-0 border-accent1 border-y-2 z-10"
-        variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
+        variants={{
+          rest: { opacity: 0 },
+          hover: { opacity: 1 },
+          scroll: { opacity: 1 },
+        }}
         transition={{ duration: 0.8 }}
       >
-        <Corners />
+        <motion.span
+          aria-hidden
+          className="absolute left-0 top-0 aspect-square h-8 md:h-14 bg-accent1 [clip-path:polygon(0_0,100%_0,0_100%)]"
+          variants={{
+            rest: { opacity: 0, x: -16, y: -16 },
+            hover: { opacity: 1, x: 0, y: 0 },
+            scroll: { opacity: 1, x: 0, y: 0 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+        ></motion.span>
+        <motion.span
+          aria-hidden
+          className="absolute bottom-0 right-0 aspect-square h-8 md:h-14 bg-accent1 [clip-path:polygon(0_100%,100%_0,100%_100%)]"
+          variants={{
+            rest: { opacity: 0 },
+            hover: { opacity: 1 },
+            scroll: { opacity: 1 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+        ></motion.span>
       </motion.span>
 
       <motion.div
         className="absolute inset-0 flex flex-col items-center justify-center z-20 "
-        variants={{ rest: { opacity: 0 }, hover: { opacity: 1, scale: 1.1 } }}
+        variants={{
+          rest: { opacity: 0 },
+          hover: { opacity: 1, scale: 1.1 },
+          scroll: { opacity: 1 },
+        }}
         transition={{ duration: 0.5, ease: "easeIn" }}
       >
         <Image
@@ -94,6 +139,7 @@ function WelcomeHover({
           variants={{
             rest: { x: 100 },
             hover: { x: 0 },
+            scroll: { x: 0 },
           }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
