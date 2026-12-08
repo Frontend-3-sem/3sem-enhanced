@@ -30,10 +30,10 @@ const Newsletter = () => {
     <>
       <section className="page-grid py-12 lg:py-24">
         <div className="flex flex-col items-center">
-          <h3 className="my-6">Want the latest night club news</h3>
+          <h3 className="my-6">Want the latest NightClub news?</h3>
           <p>
-            Subscribe to our newsletter and never miss an{" "}
-            <span className="text-accent1">Event</span>
+            Subscribe to our newsletter and never miss an
+            <span className="text-accent1">event</span>
           </p>
           <form className="pt-16 " action={postNewslettersAction}>
             <div className="md:flex gap-8">
