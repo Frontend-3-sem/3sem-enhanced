@@ -30,6 +30,7 @@ const FetchFeatured = async ({}) => {
         {isFeatured.map((event) => (
           <FeaturedCard
             key={event.id}
+            slug={event.slug}
             id={event.id}
             w={event.asset.width}
             h={event.asset.height}

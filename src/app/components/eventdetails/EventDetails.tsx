@@ -7,6 +7,7 @@ import Button from "../general/Button";
 // Components
 
 const EventDetails = ({
+  slug,
   id,
   ageLimit,
   time,
@@ -37,7 +38,7 @@ const EventDetails = ({
           </div>
 
           <Button
-            href={`/booking?eventId=${id}`}
+            href={`/booking?eventId=${id}&event=${slug}`}
             className=""
             variant="gradient"
           >

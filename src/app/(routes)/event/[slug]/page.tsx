@@ -78,6 +78,7 @@ async function EventContent({ slug }: { slug: string }) {
 
         <EventDetails
           id={event.id}
+          slug={event.slug}
           ageLimit={event.ageLimit}
           price={event.price}
           date={formatDate(event.date)}
