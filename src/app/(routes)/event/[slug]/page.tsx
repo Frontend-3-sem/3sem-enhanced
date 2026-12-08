@@ -6,23 +6,27 @@ import { Suspense } from "react";
 import Image from "next/image";
 
 import PageHeader from "@/app/components/general/PageHeader";
-import EventId from "@/app/components/eventdetails/EventId";
+import EventDetails from "@/app/components/eventdetails/EventDetails";
 import Comment from "@/app/components/eventdetails/Comment";
 import CommentForm from "@/app/components/eventdetails/CommentForm";
 import SkeletonEvent from "@/components/ui/skeletonEvent";
 import Header from "@/app/components/general/Header";
 
-async function fetchEvent(id: string) {
+async function fetchEvent(slug: string) {
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/events/${id}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
   );
+
+  console.log("Event URL:", response.url);
+  console.log("Response status:", response.status);
+
   if (!response.ok) return null;
   return response.json();
 }
 
-async function fetchComments(id: string) {
+async function fetchComments(eventId: number) {
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/comments?eventId=${id}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/comments?eventId=${eventId}`,
     { cache: "no-store" },
   );
   if (!response.ok) return [];
@@ -32,20 +36,21 @@ async function fetchComments(id: string) {
 export default async function EventPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id } = await params;
+  const { slug } = await params;
 
   return (
     <Suspense fallback={<SkeletonEvent />}>
-      <EventContent id={id} />
+      <EventContent slug={slug} />
     </Suspense>
   );
 }
 
-async function EventContent({ id }: { id: string }) {
-  const event = await fetchEvent(id);
-  const comments = await fetchComments(id);
+async function EventContent({ slug }: { slug: string }) {
+  const event = await fetchEvent(slug);
+  const comments = await fetchComments(event.id);
+  console.log(comments, "comments");
 
   return (
     <>
@@ -71,8 +76,9 @@ async function EventContent({ id }: { id: string }) {
         <h3 className="mt-10 mb-4">{event.category}</h3>
         <h3>{event.lineup.join(" - ")}</h3>
 
-        <EventId
+        <EventDetails
           id={event.id}
+          slug={event.slug}
           ageLimit={event.ageLimit}
           price={event.price}
           date={formatDate(event.date)}

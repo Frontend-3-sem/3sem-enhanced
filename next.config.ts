@@ -12,13 +12,11 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "localhost",
-        port: "4000",
-        pathname: "/**",
+        protocol: "https",
+        hostname: "night-club-api-railway-production.up.railway.app",
+        pathname: "/file-bucket/**",
       },
     ],
   },

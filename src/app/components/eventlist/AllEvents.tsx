@@ -27,13 +27,15 @@ const FetchEvents = async ({ page }) => {
   const totalPages = Math.ceil(total / 3);
   const events = await response.json();
 
+  console.log("Events from API:", events);
+
   return (
     <>
       <div className="full-bleed">
         {events.map((event) => (
           <EventCard
             key={event.id}
-            id={event.id}
+            slug={event.slug}
             w={event.asset.width}
             h={event.asset.height}
             src={`${process.env.NEXT_PUBLIC_API_URL}${event.asset.url}`}

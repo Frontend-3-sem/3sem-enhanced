@@ -3,11 +3,11 @@
 // Next
 
 import Button from "../general/Button";
-import Link from "next/link";
 
 // Components
 
-const EventId = ({
+const EventDetails = ({
+  slug,
   id,
   ageLimit,
   time,
@@ -39,7 +39,7 @@ const EventId = ({
           </div>
 
           <Button
-            href={`/booking?eventId=${id}`}
+            href={`/booking?eventId=${id}&event=${slug}`}
             className=""
             variant="gradient"
           >
@@ -51,4 +51,4 @@ const EventId = ({
   );
 };
 
-export default EventId;
+export default EventDetails;

@@ -1,7 +1,15 @@
 import deleteComment from "@/app/utils/deleteComment";
 import { FaX } from "react-icons/fa6";
 
-const Comment = ({ id, eventId, name, date, content }) => {
+type CommentType = {
+  id: number;
+  eventId: number;
+  name: string;
+  date: string;
+  content: string;
+};
+
+const Comment = ({ id, eventId, name, date, content }: CommentType) => {
   return (
     <article className="mt-8 pb-16">
       <div className="flex justify-between max-w-3xl align-bottom">
