@@ -182,10 +182,12 @@ const AudioPlayer = () => {
             className="w-1/4 h-auto hidden md:block"
           />
           <div className="w-full px-8 flex flex-col justify-center">
-            <h3 className="self-center md:self-start">
+            <h3 aria-live="polite" className="self-center md:self-start">
               {songs[activeSong].title}
             </h3>
             <Slider
+              thumbLabel="Song position"
+              valueText={`${formatPlayTime(playedTime)} of ${formatPlayTime(songDuration)}`}
               onValueChange={handleSeek}
               value={[playedTime]}
               max={songDuration}
@@ -234,7 +236,7 @@ const AudioPlayer = () => {
               </div>
               <div className="flex w-1/5 items-center gap-4">
                 <button
-                  aria-label={volume > 0 ? "Tirn off music" : "Turn on music"}
+                  aria-label={volume > 0 ? "Mute" : "Unmute"}
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                   onClick={handleMute}
                 >
@@ -245,6 +247,8 @@ const AudioPlayer = () => {
                   )}
                 </button>
                 <Slider
+                  thumbLabel="Volume"
+                  valueText={`${Math.round(volume * 100)} %`}
                   onValueChange={handleVolume}
                   value={[volume]}
                   max={1}
@@ -256,12 +260,14 @@ const AudioPlayer = () => {
           </div>
         </div>
         <div className="flex flex-col md:flex-row w-full justify-between gap-4 mt-0">
-          <ArrowButton
-            onClick={handleCarouselLeft}
-            disabled={isDisabledLeft}
-            variant="left"
-            className={`hidden md:inline-block ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
-          />
+          <div className="hidden md:flex md:flex-col md:justify-center">
+            <ArrowButton
+              onClick={handleCarouselLeft}
+              disabled={isDisabledLeft}
+              variant="left"
+              className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+            />
+          </div>
 
           <div className="flex w-full">
             {songs
@@ -270,7 +276,9 @@ const AudioPlayer = () => {
                 return (
                   <motion.button
                     key={song.title}
-                    aria-label={`${song.title} song cover`}
+                    aria-label={`Play ${song.title}`}
+                    aria-pressed={index + startIndex === activeSong}
+                    onClick={() => handleImageClick(index + startIndex)}
                     className="w-1/5 stackcontainer overflow-hidden relative focus:outline-0"
                     variants={animations}
                     initial="rest"
@@ -290,7 +298,6 @@ const AudioPlayer = () => {
                     />
 
                     <motion.div
-                      onClick={() => handleImageClick(index + startIndex)}
                       className=" flex justify-center stackitem cursor-pointer"
                       variants={{
                         rest: { y: "-50%" },
@@ -332,18 +339,20 @@ const AudioPlayer = () => {
               })}
           </div>
           <div className="flex gap-6 justify-center md:gap-0">
-            <ArrowButton
-              onClick={handleCarouselLeft}
-              disabled={isDisabledLeft}
-              variant="left"
-              className={`md:hidden ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
-            />
+            <div className="md:hidden flex flex-col items-center">
+              <ArrowButton
+                onClick={handleCarouselLeft}
+                disabled={isDisabledLeft}
+                variant="left"
+                className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+              />
+            </div>
             <ArrowButton
               onClick={handleCarouselRight}
               disabled={isDisabledRight}
               variant="right"
               className={`${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
-            />{" "}
+            />
           </div>
         </div>
       </SectionGeneral>

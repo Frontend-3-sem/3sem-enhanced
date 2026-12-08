@@ -16,6 +16,7 @@ const EventDetails = ({
   open,
   location,
   description,
+  start,
 }) => {
   return (
     <article className="grid">
@@ -27,7 +28,7 @@ const EventDetails = ({
         <p className="pl-3 pr-3 border-l-2 border-subtle-text">DOORS OPEN</p>
         <p className="pr-3 text-accent1">{open}</p>
         <p className="pl-3 pr-3 border-l-2 border-subtle-text">START</p>
-        <p className="text-accent1">{time}</p>
+        <p className="text-accent1">{start}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] mt-3">
         <p className="text-subtle-text mb-5 max-w-xl">{description}</p>

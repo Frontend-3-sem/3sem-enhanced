@@ -84,6 +84,7 @@ async function EventContent({ slug }: { slug: string }) {
           date={formatDate(event.date)}
           time={formatTime(event.date)}
           open={formatTime(event.doorsOpen)}
+          start={formatTime(event.date)}
           location={event.location}
           description={event.description}
         />
