@@ -1,15 +1,15 @@
 "use client";
 
-import LogoXL from "../general/LogoXL";
-import Button from "../general/Button";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, MotionConfig } from "motion/react";
 
+import LogoXL from "../general/LogoXL";
+import Button from "../general/Button";
+
 const heroSwitcher = [
-  { url: "/assets/bg/header_bg_1.jpg", alt: "" },
-  { url: "/assets/bg/header_bg_2.jpg", alt: "" },
+  { url: "/assets/bg/header_bg_1.jpg", alt: "Hero 1" },
+  { url: "/assets/bg/header_bg_2.jpg", alt: "Hero 2" },
 ];
 
 function Hero() {
@@ -21,7 +21,7 @@ function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="flex relative justify-center h-[80svh] overflow-hidden items-center bg-background">
+      <section className="flex relative justify-center h-[80svh] overflow-hidden items-center">
         <motion.div
           className="absolute inset-0"
           initial={{ opacity: 0 }}
@@ -33,10 +33,9 @@ function Hero() {
               key={heroSwitcher[heroImage].url}
               src={heroSwitcher[heroImage].url}
               alt={heroSwitcher[heroImage].alt}
-              width={1920}
-              height={920}
+              fill
               sizes="100vw"
-              className="object-cover object-center w-full h-full"
+              className="block object-cover object-center w-full h-full"
               loading="eager"
             />
           )}
