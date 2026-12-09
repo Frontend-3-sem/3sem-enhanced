@@ -90,7 +90,7 @@ const BookingForm = ({ events, tables, reservations }) => {
       {/* AI hjælp til Aria labels og kobling til fejlmeddelelser */}
       <section className="page-grid py-12 lg:py-16">
         <h2 id="booking-heading" className="pt-16 pb-8 w-2/3">
-          Book a Table
+          Booking details
         </h2>
         <form
           aria-labelledby="booking-heading"

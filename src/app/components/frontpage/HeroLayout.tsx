@@ -58,7 +58,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.6, delay: 3 }}
-            className="flex mt-8 gap-5"
+            className="flex mt-8 lg:gap-6"
           >
             <Button
               href="/events"

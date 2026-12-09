@@ -18,9 +18,9 @@ const SectionGeneral = ({
   return (
     <section
       aria-labelledby={headingId}
-      className={`${className}  page-grid py-12 lg:py-24`}
+      className={`${className}  page-grid py-12 lg:pt-28 lg:pb-24`}
     >
-      <div className="w-fit justify-self-center items-center flex flex-col mb-16">
+      <div className="w-fit justify-self-center items-center flex flex-col lg:mb-24">
         <h2 id={headingId}>{title}</h2>
         <span
           aria-hidden="true"

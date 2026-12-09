@@ -56,7 +56,7 @@ async function EventContent({ slug }: { slug: string }) {
     <>
       <Header />
       <PageHeader title={event.title} />
-      <div className="page-grid py-12 lg:py-24">
+      <div className="page-grid pb-12 lg:pb-24">
         <Image
           width={event.heroAsset.width}
           height={event.heroAsset.height}

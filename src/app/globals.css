@@ -94,7 +94,7 @@
 
   p {
     font-size: var(--fluid-p);
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 2%;
     text-decoration: none;
     color: var(--text);

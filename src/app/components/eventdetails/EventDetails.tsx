@@ -20,7 +20,7 @@ const EventDetails = ({
 }) => {
   return (
     <article className="grid">
-      <div className="flex flex-wrap items-center mb-8 mt-4">
+      <div className="flex flex-wrap items-center my-6">
         <p className="uppercase pr-3 ">{location}</p>
         <p className="text-accent1 pr-3 ">
           {date} · {time}
