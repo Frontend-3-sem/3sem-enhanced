@@ -29,7 +29,7 @@ function LatestVideo() {
 
   return (
     <>
-      <section className="page-grid py-12 lg:py-24">
+      <section className="page-grid py-12 lg:py-24 px-2 md:px-0">
         <div className="w-fit justify-self-center items-center flex flex-col mb-16">
           <h2>Latest Video</h2>
           <span className="bg-linear-(--gradient-line) h-0.5 w-40 md:w-50 lg:w-60 mt-8"></span>
@@ -41,7 +41,7 @@ function LatestVideo() {
             variant="left"
             className="z-20 bg-black/50 col-start-1 justify-self-end"
           />
-          <div className="relative col-start-2 mb-5 mx-6">
+          <div className="relative col-start-2 mb-5 mx-3 md:mx-6">
             <AnimatePresence mode="wait">
               <motion.video
                 key={videos[index].src}

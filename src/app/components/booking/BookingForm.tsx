@@ -88,8 +88,8 @@ const BookingForm = ({ events, tables, reservations }) => {
         />
       </section>
       {/* AI hjælp til Aria labels og kobling til fejlmeddelelser */}
-      <section className="page-grid py-12 lg:py-16">
-        <h2 id="booking-heading" className="pt-16 pb-8 w-2/3">
+      <section className="page-grid py-10 lg:py-16">
+        <h2 id="booking-heading" className="pt-10 pb-8 md:w-2/3">
           Booking details
         </h2>
         <form
@@ -97,7 +97,7 @@ const BookingForm = ({ events, tables, reservations }) => {
           className="w-full"
           action={postBookingAction}
         >
-          <div className="grid grid-cols-2 w-full gap-3">
+          <div className="flex flex-col md:grid md:grid-cols-2 w-full gap-3">
             <div>
               <input
                 aria-required="true"

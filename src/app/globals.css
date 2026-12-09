@@ -129,6 +129,7 @@
       url(../../public/assets/bg/footerbg.webp);
     height: 100%;
     background-position-y: 40%;
+    background-position-x: center;
   }
   .footerbg {
     background:

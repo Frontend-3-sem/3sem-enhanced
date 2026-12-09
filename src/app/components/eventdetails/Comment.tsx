@@ -11,7 +11,7 @@ type CommentType = {
 
 const Comment = ({ id, eventId, name, date, content }: CommentType) => {
   return (
-    <article className="mt-8 pb-16">
+    <article className="mt-8 pb-8 md:pb-16">
       <div className="flex justify-between max-w-3xl align-bottom">
         <p className="m-0 mt-12">
           {name} - <span className="text-accent1">Posted {date}</span>

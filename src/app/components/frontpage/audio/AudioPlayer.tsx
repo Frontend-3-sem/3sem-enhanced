@@ -191,22 +191,22 @@ const AudioPlayer = () => {
               onValueChange={handleSeek}
               value={[playedTime]}
               max={songDuration}
-              className="w-full mt-16"
+              className="w-full mt-12 md:mt-16"
             />
-            <div className="flex justify-between items-center mt-8">
+            <div className="flex md:flex-row flex-col justify-between items-center md:mt-8 my-6 md:mb-0">
               <div className="flex w-fit items-center">
                 <p>{formatPlayTime(playedTime)}</p>
                 <span className="mt-0 px-1">/</span>
                 <p>{formatPlayTime(songDuration)}</p>
               </div>
 
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center justify-between gap-6 md:gap-4 my-6 md:my-0">
                 <button
                   aria-label="Previous song"
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                   onClick={handlePreviousSong}
                 >
-                  <FaBackwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
+                  <FaBackwardFast className="size-5 md:size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
                 <button
                   aria-label={isPlaying ? "Pause" : "Play"}
@@ -214,9 +214,9 @@ const AudioPlayer = () => {
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                 >
                   {isPlaying ? (
-                    <FaRegCirclePause className="size-6 md:size-10 hover:cursor-pointer hover:text-accent1" />
+                    <FaRegCirclePause className="size-10 hover:cursor-pointer hover:text-accent1" />
                   ) : (
-                    <FaRegCirclePlay className="size-6 md:size-10 hover:cursor-pointer hover:text-accent1" />
+                    <FaRegCirclePlay className="size-10 hover:cursor-pointer hover:text-accent1" />
                   )}
                 </button>
                 <button
@@ -224,17 +224,17 @@ const AudioPlayer = () => {
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                   onClick={handleNextSong}
                 >
-                  <FaForwardFast className="size-4 hover:cursor-pointer hover:text-accent1" />
+                  <FaForwardFast className="size-5 md:size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
                 <button
                   aria-label="Shuffle"
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
                   onClick={handleShuffle}
                 >
-                  <FaShuffle className="size-4 hover:cursor-pointer hover:text-accent1" />
+                  <FaShuffle className="size-5 md:size-4 hover:cursor-pointer hover:text-accent1" />
                 </button>
               </div>
-              <div className="flex w-1/5 items-center gap-4">
+              <div className="flex w-3/4 md:w-1/5 items-center gap-4">
                 <button
                   aria-label={volume > 0 ? "Mute" : "Unmute"}
                   className="focus:text-accent1 focus:scale-125 transition-[color,scale] duration-200 focus:outline-0"
