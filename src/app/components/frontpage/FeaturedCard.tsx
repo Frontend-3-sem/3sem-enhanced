@@ -3,13 +3,24 @@
 
 // Next
 import Image from "next/image";
-import * as motion from "motion/react-client";
+
 import Link from "next/link";
 import { useState } from "react";
+import { useEffect } from "react";
+import { ReactNode } from "react";
+import { motion } from "motion/react";
 
 // Components
 import Button from "../general/Button";
 
+function useIsTouchDevice() {
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  useEffect(() => {
+    setIsTouchDevice(window.matchMedia("(max-width: 700px)").matches);
+  }, []);
+  return isTouchDevice;
+}
+const MotionImage = motion.create(Image);
 const FeaturedCard = ({
   slug,
   w,
@@ -27,14 +38,19 @@ const FeaturedCard = ({
     rest: {},
     hover: {},
   };
+  const isTouchDevice = useIsTouchDevice();
   const [isFocused, setIsFocused] = useState(false);
+  const [inView, setInView] = useState(false);
   return (
     <>
       <motion.article
         variants={animations}
         initial="rest"
-        animate={isFocused ? "hover" : "rest"}
+        animate={(isTouchDevice && inView) || isFocused ? "hover" : "rest"}
         whileHover="hover"
+        onViewportEnter={() => setInView(true)}
+        onViewportLeave={() => setInView(false)}
+        viewport={{ amount: 0.6 }}
         onFocus={() => setIsFocused(true)}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) {
@@ -44,13 +60,18 @@ const FeaturedCard = ({
         transition={{ duration: 0.4 }}
         className="stackcontainer w-full overflow-clip"
       >
-        <Image
+        <MotionImage
           width={w}
           height={h}
           src={src}
           alt={alt}
-          className="stackitem w-full"
-        ></Image>
+          className="stackitem w-full overflow-hidden"
+          variants={{
+            rest: { scale: "100%" },
+            hover: { scale: "103%" },
+          }}
+          transition={{ duration: 0.4 }}
+        ></MotionImage>
         <motion.div
           className="stackitem w-full h-full relative"
           variants={{
@@ -65,7 +86,7 @@ const FeaturedCard = ({
               rest: { y: "-100%" },
               hover: { y: "120%" },
             }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.2, delay: 0.3 }}
           >
             <Button
               href={`/booking?eventId=${id}&event=${slug}`}
@@ -77,15 +98,15 @@ const FeaturedCard = ({
             </Button>
           </motion.div>
           <motion.div
-            className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit p-6 pb-20 bg-background/80"
+            className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit md:p-6 md:pr-7 pr-6 p-4 pb-15 md:pb-20 bg-background/80"
             variants={{
               rest: { y: "100%" },
               hover: { y: 0 },
             }}
             transition={{ duration: 0.4 }}
           >
-            <h3>{location}</h3>
-            <p>{excerpt}</p>
+            <p className="uppercase text-xl md:text-2xl mb-4">{location}</p>
+            <p className="text-sm md:text-lg">{excerpt}</p>
           </motion.div>
           <motion.span
             className="absolute left-0 top-0 [clip-path:polygon(0%_0%,100%_0%,0%_100%)] bg-accent1 h-16 aspect-square"
@@ -104,9 +125,9 @@ const FeaturedCard = ({
             transition={{ duration: 0.4 }}
           ></motion.span>
         </motion.div>
-        <div className="z-10 flex justify-between bg-accent1 py-3 px-6 stackitem h-fit self-end">
-          <p>{title}</p>
-          <p className="mt-0">
+        <div className="z-10 flex justify-between bg-accent1 py-3 px-3 md:px-6 stackitem h-fit self-end">
+          <h3 className="text-sm md:text-lg normal-case">{title}</h3>
+          <p className="mt-0 text-sm md:text-lg">
             {date} · {open}
           </p>
         </div>
