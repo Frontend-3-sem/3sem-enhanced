@@ -2,11 +2,17 @@
 
 // Next
 import { Suspense } from "react";
+import type { Metadata } from "next";
 
 // Components
 import BookingForm from "@/app/components/booking/BookingForm";
 import PageHeader from "@/app/components/general/PageHeader";
 import Header from "@/app/components/general/Header";
+
+export const metadata: Metadata = {
+  title: "Book a table",
+  description: "Choose an event and reserve a table at Night Club.",
+};
 
 const Booking = async ({ searchParams }) => {
   // AI brugt som sparringspartner i udvikling
@@ -16,6 +22,7 @@ const Booking = async ({ searchParams }) => {
   const url = `${process.env.NEXT_PUBLIC_API_URL}/events`;
   const response = await fetch(url);
   const events = await response.json();
+  
 
   let reservations = [];
   if (eventId) {

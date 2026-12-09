@@ -4,6 +4,7 @@ import formatTime from "@/app/utils/formatTime";
 
 import { Suspense } from "react";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
 import PageHeader from "@/app/components/general/PageHeader";
 import EventDetails from "@/app/components/eventdetails/EventDetails";
@@ -11,14 +12,16 @@ import Comment from "@/app/components/eventdetails/Comment";
 import CommentForm from "@/app/components/eventdetails/CommentForm";
 import SkeletonEvent from "@/components/ui/skeletonEvent";
 import Header from "@/app/components/general/Header";
+import { Metadata } from "next";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
 async function fetchEvent(slug: string) {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
   );
-
-  console.log("Event URL:", response.url);
-  console.log("Response status:", response.status);
 
   if (!response.ok) return null;
   return response.json();
@@ -29,15 +32,23 @@ async function fetchComments(eventId: number) {
     `${process.env.NEXT_PUBLIC_API_URL}/comments?eventId=${eventId}`,
     { cache: "no-store" },
   );
+
   if (!response.ok) return [];
   return response.json();
 }
 
-export default async function EventPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const slug = (await params).slug;
+  const event = await fetchEvent(slug);
+  if (!event) return { title: "Event not found" };
+
+  return {
+    title: event.title,
+    description: event.description,
+  };
+}
+
+export default async function EventPage({ params }: Props) {
   const { slug } = await params;
 
   return (
@@ -49,8 +60,8 @@ export default async function EventPage({
 
 async function EventContent({ slug }: { slug: string }) {
   const event = await fetchEvent(slug);
+  if (!event) notFound();
   const comments = await fetchComments(event.id);
-  console.log(comments, "comments");
 
   return (
     <>
