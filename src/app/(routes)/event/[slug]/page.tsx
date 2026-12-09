@@ -67,7 +67,7 @@ async function EventContent({ slug }: { slug: string }) {
     <>
       <Header />
       <PageHeader title={event.title} />
-      <div className="page-grid py-12 lg:py-24">
+      <div className="page-grid pb-12 lg:pb-24">
         <Image
           width={event.heroAsset.width}
           height={event.heroAsset.height}
@@ -99,7 +99,7 @@ async function EventContent({ slug }: { slug: string }) {
           location={event.location}
           description={event.description}
         />
-        <section className="mt-30">
+        <section className="mt-20 md:mt-30">
           <h3 className="font-extrabold">
             {comments.length} {comments.length === 1 ? "comment" : "comments"}
           </h3>
@@ -115,7 +115,7 @@ async function EventContent({ slug }: { slug: string }) {
               />
             ))}
           </div>
-          <h2 className="pb-8">Leave a comment</h2>
+          <h2 className="pb-8 pt-8 md:pb-0">Leave a comment</h2>
           <CommentForm eventId={event.id} />
         </section>
       </div>

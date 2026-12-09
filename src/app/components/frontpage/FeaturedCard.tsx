@@ -82,10 +82,14 @@ const FeaturedCard = ({
         >
           <motion.div
             className="w-full flex justify-center stackitem"
-            variants={{
-              rest: { y: "-100%" },
-              hover: { y: "120%" },
-            }}
+            variants={
+              isTouchDevice
+                ? {
+                    rest: { y: "-100%" },
+                    hover: { y: "100%" },
+                  }
+                : { rest: { y: "-100%" }, hover: { y: "250%" } }
+            }
             transition={{ duration: 0.2, delay: 0.3 }}
           >
             <Button
@@ -98,15 +102,17 @@ const FeaturedCard = ({
             </Button>
           </motion.div>
           <motion.div
-            className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit md:p-6 md:pr-7 pr-6 p-4 pb-15 md:pb-20 bg-background/80"
+            className="stackitem absolute bottom-0 left-0 w-full origin-bottom h-fit md:p-6 md:pr-7 pr-6 p-4 pb-12 md:pb-20 bg-background/80"
             variants={{
               rest: { y: "100%" },
               hover: { y: 0 },
             }}
             transition={{ duration: 0.4 }}
           >
-            <p className="uppercase text-xl md:text-2xl mb-4">{location}</p>
-            <p className="text-sm md:text-lg">{excerpt}</p>
+            <p className="font-medium uppercase text-base md:text-lg mb-3">
+              {location}
+            </p>
+            <p className="text-sm md:text-base">{excerpt}</p>
           </motion.div>
           <motion.span
             className="absolute left-0 top-0 [clip-path:polygon(0%_0%,100%_0%,0%_100%)] bg-accent1 h-16 aspect-square"

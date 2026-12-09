@@ -17,7 +17,7 @@ const Footer = () => {
   return (
     <footer className="mt-6 footerbg pb-12 pt-16 px-8">
       <div className="grid lg:flex lg:gap-6 lg:justify-between">
-        <div className="text-center md:text-left">
+        <div className="flex flex-col md:items-start items-center text-center md:text-left">
           <Logo />
           <div className="mt-16 mb-12">
             <h3 className=" text-accent1">Location</h3>
@@ -128,9 +128,9 @@ const Footer = () => {
             </a>
           </div>
         </div>
-        <div className="md:hidden flex flex-col items-center mt-6 mb-4">
+        <div className="md:hidden flex flex-col items-center mt-12 mb-6">
           <p className="text-subtle">Night Club</p>
-          <p className="text-subtle">All Rights Reserved</p>
+          <p className="text-subtle mt-4">All Rights Reserved</p>
         </div>
         <p className="text-subtle">Copyright © Night Club</p>
       </div>

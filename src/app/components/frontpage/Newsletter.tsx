@@ -39,11 +39,11 @@ const Newsletter = () => {
           </p>
           <form
             aria-labelledby="newsletter-heading"
-            className="pt-16 "
+            className="pt-16 w-full"
             action={postNewslettersAction}
           >
-            <div className="md:flex gap-8">
-              <div className="border-b-2 h-12 flex items-center min-w-sm mb-10 md:mb-0">
+            <div className="flex md:flex-row flex-col gap-8">
+              <div className="border-b-2 h-12 flex items-center w-full md:min-w-sm ">
                 <input
                   type="email"
                   name="email"
@@ -61,7 +61,7 @@ const Newsletter = () => {
                   }
                 />
               </div>
-              <Button type="submit" className="">
+              <Button type="submit" className="self-center">
                 {isPending ? "Subscribing" : "Subscribe"}
               </Button>
             </div>

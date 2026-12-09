@@ -41,20 +41,20 @@ const EventSelect = ({
           <SelectValue placeholder="Choose Event" />
         </SelectTrigger>
         <SelectContent
-          className="border-2 border-text focus:outline-0 rounded-none bg-background"
+          className="border border-text focus:outline-0 rounded-none bg-background"
           alignItemWithTrigger={false}
         >
-          <SelectGroup className="flex flex-col gap-4 py-4 divide-y divide-form-placeholder">
+          <SelectGroup className="flex flex-col gap-3 md:gap-4 py-4">
             {events.map((event) => (
               <SelectItem
-                className="focus:border-accent1 rounded-none"
+                className="group focus:border-accent1 rounded-none"
                 key={event.id}
                 value={event.id}
                 label={event.title}
               >
-                <div className="hover:cursor-pointer pb-4">
-                  <p className="hover:text-accent1">{event.title}</p>
-                  <p className="text-subtle-text">
+                <div className="group-hover:cursor-pointer pb-3 md:pb-4 group-hover:border-b-form-placeholder border-b border-b-form-placeholder w-full">
+                  <p className="group-hover:text-accent1 mb-4">{event.title}</p>
+                  <p className="group-hover:text-accent1 text-subtle-text">
                     {formatDate(event.date)} · {formatTime(event.doorsOpen)}
                   </p>
                 </div>

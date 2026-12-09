@@ -136,9 +136,11 @@ function WelcomeHover({
           className="shrink-0 border-2 border-accent1 rounded-xs aspect-square size-14 mb-5 text-accent1 py-4"
         />
 
-        <p className="text-text text-center uppercase">{title}</p>
+        <p className="text-center font-medium uppercase text-base md:text-lg">
+          {title}
+        </p>
         <motion.p
-          className="text-xs text-center font-light max-w-64 text-balance mt-5"
+          className="text-center text-sm md:text-base max-w-64 mt-6 text-pretty"
           variants={{
             rest: { x: 100 },
             hover: { x: 0 },

@@ -20,15 +20,19 @@ const EventDetails = ({
 }) => {
   return (
     <article className="grid">
-      <div className="flex flex-wrap items-center mb-8 mt-4">
-        <p className="uppercase pr-3 ">{location}</p>
-        <p className="text-accent1 pr-3 ">
+      <div className="flex flex-wrap items-center my-6">
+        <p className="uppercase pr-3 md:py-0 py-2">{location}</p>
+        <p className="text-accent1 pr-3 py-2 md:py-0">
           {date} · {time}
         </p>
-        <p className="pl-3 pr-3 border-l-2 border-subtle-text">DOORS OPEN</p>
-        <p className="pr-3 text-accent1">{open}</p>
-        <p className="pl-3 pr-3 border-l-2 border-subtle-text">START</p>
-        <p className="text-accent1">{start}</p>
+        <p className="pl-3 pr-3 border-l-2 border-subtle-text py-2 md:py-0">
+          DOORS OPEN
+        </p>
+        <p className="pr-3 text-accent1 py-2 md:py-0">{open}</p>
+        <p className="pl-3 pr-3 border-l-2 border-subtle-text py-2 md:py-0">
+          START
+        </p>
+        <p className="text-accent1 py-2 md:py-0">{start}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] mt-3">
         <p className="text-subtle-text mb-5 max-w-xl">{description}</p>
