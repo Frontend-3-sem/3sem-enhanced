@@ -1,23 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import { motion, AnimatePresence } from "motion/react";
+
 import ArrowButton from "../general/ArrowButton";
 
 const videos = [
   {
     src: "/assets/media/video-crowd.mp4",
     label: "Crowd dancing on the dance floor",
+    poster: "/assets/content-img/video_poster.jpg",
   },
   {
     src: "/assets/media/video-dj-crowd-2.mp4",
     label:
       "DJ playing for a big crowd while colorful strobe lights are blinking.",
+    poster: "/assets/content-img/blog_full1.jpg",
   },
   {
     src: "/assets/media/video-dj-crowd1.mp4",
     label: "DJ playing for a crowd. Occasional close ups of guests or dj.",
+    poster: "/assets/content-img/blog_full2.jpg",
   },
 ];
 
@@ -36,16 +39,21 @@ function LatestVideo() {
         </div>
 
         <div className="full-bleed mb-10 grid grid-cols-subgrid">
-          <ArrowButton
-            onClick={prev}
-            variant="left"
-            className="z-20 bg-black/50 col-start-1 justify-self-end"
-          />
+          <div className="col-start-1 justify-self-end self-center h-fit z-20">
+            <ArrowButton
+              onClick={prev}
+              variant="left"
+              className="bg-black/50"
+            />
+          </div>
           <div className="relative col-start-2 mb-5 mx-3 md:mx-6">
             <AnimatePresence mode="wait">
               <motion.video
                 key={videos[index].src}
                 src={videos[index].src}
+                preload="none"
+                playsInline
+                poster={videos[index].poster}
                 controls
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -57,12 +65,13 @@ function LatestVideo() {
             <span className="pointer-events-none absolute left-0 top-0 aspect-square h-16 [clip-path:polygon(0_0,100%_0,0_100%)] bg-accent1" />
             <span className="pointer-events-none absolute bottom-0 right-0 aspect-square h-16 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
           </div>
-
-          <ArrowButton
-            onClick={next}
-            variant="right"
-            className="z-20 bg-black/50 col-start-3"
-          />
+          <div className="col-start-3 self-center h-fit z-20">
+            <ArrowButton
+              onClick={next}
+              variant="right"
+              className="bg-black/50"
+            />
+          </div>
 
           <p aria-live="polite" className="sr-only">
             Video {index + 1} of {videos.length}: {videos[index].label}
