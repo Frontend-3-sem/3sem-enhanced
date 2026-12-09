@@ -120,13 +120,13 @@ function GalleryMotion({ images, index, className = "" }: Props) {
               exit={{ opacity: 0 }}
             >
               <div
-                className="absolute top-8 right-10 z-50 hover:text-accent1"
+                className="absolute top-8 right-10 z-50"
                 onClick={() => setIsOpen(false)}
               >
                 <button
                   type="button"
                   aria-label="Close image"
-                  className="cursor-pointer"
+                  className="m-5 p-5 cursor-pointer hover:text-accent1 focus-visible:text-accent1"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -138,7 +138,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                     <path
                       className="hover:fill-accent1"
                       d="M16.5491 12L23.372 5.17705C24.2093 4.33977 24.2093 2.98227 23.372 2.14432L21.8557 0.627955C21.0184 -0.209318 19.6609 -0.209318 18.823 0.627955L12 7.45091L5.17705 0.627955C4.33977 -0.209318 2.98227 -0.209318 2.14432 0.627955L0.627955 2.14432C-0.209318 2.98159 -0.209318 4.33909 0.627955 5.17705L7.45091 12L0.627955 18.823C-0.209318 19.6602 -0.209318 21.0177 0.627955 21.8557L2.14432 23.372C2.98159 24.2093 4.33977 24.2093 5.17705 23.372L12 16.5491L18.823 23.372C19.6602 24.2093 21.0184 24.2093 21.8557 23.372L23.372 21.8557C24.2093 21.0184 24.2093 19.6609 23.372 18.823L16.5491 12Z"
-                      fill="white"
+                      fill="currentColor"
                     />
                   </svg>
                 </button>
@@ -182,8 +182,8 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                 >
                   <p className="font-bold uppercase">{current.title}</p>
                   <p className="opacity-70 mt-2">{current.text}</p>
-                  <div className="self-end mb-5">
-                    <Button type="button" variant="primary" className="">
+                  <div className="self-end my-3">
+                    <Button type="button" variant="primary" disabled>
                       Read more
                     </Button>
                   </div>
