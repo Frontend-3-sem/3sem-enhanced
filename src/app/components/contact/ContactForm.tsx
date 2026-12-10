@@ -1,9 +1,15 @@
 "use client";
+// Utils
 import postContact from "@/app/utils/postContact";
+import { initialContactForm } from "@/app/schema/contactSchema";
+
+// Next / React
 import { useActionState } from "react";
 import { useState, useEffect } from "react";
-import { initialContactForm } from "@/app/schema/contactSchema";
+
+// Components
 import Button from "../general/Button";
+
 const ContactForm = () => {
   const [state, postContactAction, isPending] = useActionState(postContact, {
     success: null,

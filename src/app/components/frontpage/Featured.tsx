@@ -1,8 +1,14 @@
-import SectionGeneral from "../general/SectionGeneral";
-import FeaturedCard from "./FeaturedCard";
+// Utils
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
+
+// Next / React
 import { Suspense } from "react";
+
+// Components
+import SectionGeneral from "../general/SectionGeneral";
+import FeaturedCard from "./FeaturedCard";
+
 const Featured = () => {
   return (
     <>

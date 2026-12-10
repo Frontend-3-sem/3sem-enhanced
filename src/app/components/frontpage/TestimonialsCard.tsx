@@ -1,13 +1,8 @@
 "use client";
-// Utils
-
-// Next
+// Next / React
 import Image from "next/image";
 import { FaXTwitter, FaFacebookF, FaInstagram } from "react-icons/fa6";
 import { useState } from "react";
-import { button } from "motion/react-client";
-
-// Components
 
 const MAX_CHARS = 250;
 

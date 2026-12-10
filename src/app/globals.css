@@ -11,7 +11,6 @@
   --background: oklch(14% 0 0);
   --fallback-img: oklch(26% 0 0);
   --fallback-text: oklch(37.1% 0 0);
-
   --gradient: 118deg, var(--accent1) 7.75%, var(--accent2) 98.44%;
   --gradient-line:
     90deg, rgba(217, 217, 217, 0) 0%, #ff2a70 50.94%,
@@ -64,7 +63,6 @@
   --color-form-placeholder: var(--form-placeholder);
   --color-fallback-img: var(--fallback-img);
   --color-fallback-text: var(--fallback-text);
-  /* Fonts */
   --font-all: var(--font-ubuntu);
 }
 

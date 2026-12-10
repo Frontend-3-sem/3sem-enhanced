@@ -1,5 +1,6 @@
 "use client";
 
+// Components
 import "./globals.css";
 import Button from "./components/general/Button";
 

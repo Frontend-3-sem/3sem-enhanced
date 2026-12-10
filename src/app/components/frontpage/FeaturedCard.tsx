@@ -1,17 +1,13 @@
 "use client";
-// Utils
-
-// Next
+// Next / React
 import Image from "next/image";
-
-import Link from "next/link";
 import { useState } from "react";
 import { useEffect } from "react";
-import { ReactNode } from "react";
 import { motion } from "motion/react";
 
 // Components
 import Button from "../general/Button";
+const MotionImage = motion.create(Image);
 
 function useIsTouchDevice() {
   const [isTouchDevice, setIsTouchDevice] = useState(false);
@@ -20,7 +16,7 @@ function useIsTouchDevice() {
   }, []);
   return isTouchDevice;
 }
-const MotionImage = motion.create(Image);
+
 const FeaturedCard = ({
   slug,
   w,

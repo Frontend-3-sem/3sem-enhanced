@@ -1,4 +1,5 @@
 "use server";
+// Utils
 import * as z from "zod";
 import { Email } from "../schema/newsletterSchema";
 const postNewsletters = async (previousState, formData) => {
@@ -22,12 +23,10 @@ const postNewsletters = async (previousState, formData) => {
         };
       }
       const body = await response.text();
-      console.log("API-svar:", response.status, body);
-      throw new Error(
-        `Response status !!!!!!!!!!!!!!!!!!!: ${response.status}`,
-      );
+
+      throw new Error(`Response status: ${response.status}`);
     }
-    console.log(`Response status: ${response.status}`);
+
     return {
       success: true,
       message: "Your email is now subscribed. Welcome to the club!",
@@ -41,7 +40,6 @@ const postNewsletters = async (previousState, formData) => {
       };
     }
 
-    console.log(error.message);
     return {
       success: false,
       message: error.message,

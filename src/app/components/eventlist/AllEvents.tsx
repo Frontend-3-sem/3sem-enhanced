@@ -2,7 +2,7 @@
 import formatDate from "@/app/utils/formatDate";
 import formatTime from "@/app/utils/formatTime";
 
-// Next
+// Next / React
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -27,8 +27,6 @@ const FetchEvents = async ({ page }) => {
   const total = Number(response.headers.get("X-Total-Count"));
   const totalPages = Math.ceil(total / 3);
   const events = await response.json();
-
-  console.log("Events from API:", events);
 
   return (
     <>

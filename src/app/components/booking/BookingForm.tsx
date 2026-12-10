@@ -3,7 +3,7 @@
 import postBooking from "@/app/utils/postBooking";
 import { initialBookingForm } from "@/app/schema/bookingSchema";
 
-// Next
+// Next / React
 import { useActionState } from "react";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -41,7 +41,7 @@ const BookingForm = ({ events, tables, reservations }) => {
     if (state.success) setFormFields(initialBookingForm);
   }, [state]);
 
-  // **************************************************************************************************'
+  // ************************************************ Handlers *********************************************
 
   function handleChange(event) {
     const { name, value } = event.target;

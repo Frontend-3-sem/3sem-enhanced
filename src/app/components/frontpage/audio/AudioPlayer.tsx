@@ -6,8 +6,6 @@ import {
   FaForwardFast,
   FaBackwardFast,
   FaShuffle,
-  FaCaretLeft,
-  FaCaretRight,
   FaVolumeHigh,
   FaVolumeXmark,
 } from "react-icons/fa6";

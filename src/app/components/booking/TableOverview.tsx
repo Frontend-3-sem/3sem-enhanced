@@ -1,7 +1,3 @@
-// Utils
-
-// Next
-
 // Components
 import TableElement from "./TableElement";
 

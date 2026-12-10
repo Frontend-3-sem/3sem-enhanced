@@ -1,4 +1,5 @@
 "use client";
+// Next / React
 import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import Link from "next/link";
 

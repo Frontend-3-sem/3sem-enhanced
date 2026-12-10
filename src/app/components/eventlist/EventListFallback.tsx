@@ -1,4 +1,3 @@
-import Button from "../general/Button";
 const EventListFallback = () => {
   return (
     <>
@@ -12,9 +11,7 @@ const EventListFallback = () => {
             <figure className="mb-2 lg:mb-3 bg-fallback-text h-4 md:h-5 w-78/100"></figure>
             <figure className="mb-8 lg:mb-16 bg-fallback-text h-4 md:h-5 w-68/100"></figure>
             <div className="flex justify-end">
-              <Button className="" variant="primary" href="/events">
-                Read More
-              </Button>
+              <figure className="bg-fallback-text h-12 w-32"></figure>
             </div>
           </div>
         </article>
@@ -27,9 +24,7 @@ const EventListFallback = () => {
             <figure className="mb-2 lg:mb-3 bg-fallback-text h-4 md:h-5 w-78/100"></figure>
             <figure className="mb-8 lg:mb-16 bg-fallback-text h-4 md:h-5 w-68/100"></figure>
             <div className="flex justify-end">
-              <Button className="" variant="primary" href="/events">
-                Read More
-              </Button>
+              <figure className="bg-fallback-text h-12 w-32"></figure>
             </div>
           </div>
         </article>
@@ -42,9 +37,7 @@ const EventListFallback = () => {
             <figure className="mb-2 lg:mb-3 bg-fallback-text h-4 md:h-5 w-78/100"></figure>
             <figure className="mb-8 lg:mb-16 bg-fallback-text h-4 md:h-5 w-68/100"></figure>
             <div className="flex justify-end">
-              <Button className="" variant="primary" href="/events">
-                Read More
-              </Button>
+              <figure className="bg-fallback-text h-12 w-32"></figure>
             </div>
           </div>
         </article>

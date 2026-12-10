@@ -1,4 +1,5 @@
 "use server";
+// Utils
 import * as z from "zod";
 import { Booking } from "../schema/bookingSchema";
 const postBooking = async (previousState, formData) => {
@@ -31,17 +32,17 @@ const postBooking = async (previousState, formData) => {
       if (response.status === 400) {
         return {
           success: false,
-          message: `There was an issue with your reservation. Please check your information.`,
+          message: `Table ${bookingData.table} is not big enough for ${bookingData.guests} guests. Please choose another table.`,
         };
       }
       const body = await response.text();
-      console.log("Booking failed:", response.status, body);
+
       return {
         success: false,
         message: "We couldn't complete your reservation. Please try again.",
       };
     }
-    console.log(`Response status: ${response.status}`);
+
     return {
       success: true,
       message: "Your reservation has been confirmed.",
@@ -55,7 +56,6 @@ const postBooking = async (previousState, formData) => {
       };
     }
 
-    console.log(error.message);
     return {
       success: false,
       message: "We couldn't complete your reservation. Please try again.",

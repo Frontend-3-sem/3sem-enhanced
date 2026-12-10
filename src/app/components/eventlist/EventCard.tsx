@@ -1,10 +1,8 @@
-// Utils
-
-// Next
+// Next / React
 import Image from "next/image";
-import Button from "../general/Button";
 
 // Components
+import Button from "../general/Button";
 
 const EventCard = ({
   slug,

@@ -1,12 +1,5 @@
-// Utils
-
-// Next
-import {
-  FaAngleDown,
-  FaXTwitter,
-  FaFacebookF,
-  FaInstagram,
-} from "react-icons/fa6";
+// Next / React
+import { FaXTwitter, FaFacebookF, FaInstagram } from "react-icons/fa6";
 import Image from "next/image";
 
 // Components

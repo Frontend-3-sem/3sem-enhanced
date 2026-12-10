@@ -1,10 +1,3 @@
-// Utils
-
-// Next
-import Image from "next/image";
-
-// Components
-
 const FooterArticle = ({ icon, text, date, className }) => {
   return (
     <>
