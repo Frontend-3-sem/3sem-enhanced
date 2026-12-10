@@ -11,8 +11,16 @@ const MotionImage = motion.create(Image);
 
 function useIsTouchDevice() {
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+
   useEffect(() => {
-    setIsTouchDevice(window.matchMedia("(max-width: 700px)").matches);
+    const mql = window.matchMedia("(max-width: 767px)");
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setIsTouchDevice(e.matches);
+    };
+    setIsTouchDevice(mql.matches);
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
   }, []);
   return isTouchDevice;
 }

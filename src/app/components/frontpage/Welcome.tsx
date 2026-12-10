@@ -40,10 +40,16 @@ const images = [
 
 function useIsTouch() {
   const [isTouch, setIsTouch] = useState(false);
+
   useEffect(() => {
-    setIsTouch(
-      window.matchMedia("(hover: none) and (pointer: coarse)").matches,
-    );
+    const mql = window.matchMedia("(max-width: 767px)");
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setIsTouch(e.matches);
+    };
+    setIsTouch(mql.matches);
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
   }, []);
   return isTouch;
 }
