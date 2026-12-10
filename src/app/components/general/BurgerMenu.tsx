@@ -18,7 +18,7 @@ const BurgerMenu = () => {
           type="button"
           popoverTarget="burger-popover"
           aria-label="Menu"
-          className="relative cursor-pointer flex items-center size-7 justify-center [anchor-name:--burger] group-has-[:popover-open]:opacity-0"
+          className="relative cursor-pointer flex items-center size-7 justify-center group-has-[:popover-open]:opacity-0"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

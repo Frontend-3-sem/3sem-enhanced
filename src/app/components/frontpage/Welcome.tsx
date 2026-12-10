@@ -65,6 +65,7 @@ function WelcomeHover({
 }) {
   const isTouch = useIsTouch();
   const [inView, setInView] = useState(false);
+
   return (
     <motion.article
       tabIndex={0}
@@ -79,6 +80,7 @@ function WelcomeHover({
       animate={isTouch && inView ? "scroll" : "rest"}
     >
       <Image src={src} width={458} height={573} alt={alt} />
+
       <motion.div
         className="absolute inset-0 bg-background z-0"
         variants={{
@@ -87,7 +89,8 @@ function WelcomeHover({
           scroll: { opacity: 1 },
         }}
         transition={{ duration: 0.4 }}
-      ></motion.div>
+      />
+
       <motion.span
         className="absolute inset-0 border-accent1 border-y-2 z-10"
         variants={{
@@ -106,7 +109,7 @@ function WelcomeHover({
             scroll: { opacity: 1, x: 0, y: 0 },
           }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-        ></motion.span>
+        />
         <motion.span
           aria-hidden
           className="absolute bottom-0 right-0 aspect-square h-8 md:h-14 bg-accent1 [clip-path:polygon(0_100%,100%_0,100%_100%)]"
@@ -116,7 +119,7 @@ function WelcomeHover({
             scroll: { opacity: 1 },
           }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-        ></motion.span>
+        />
       </motion.span>
 
       <motion.div
@@ -139,6 +142,7 @@ function WelcomeHover({
         <p className="text-center font-medium uppercase text-base md:text-lg">
           {title}
         </p>
+
         <motion.p
           className="text-center text-sm md:text-base max-w-64 mt-6 text-pretty"
           variants={{

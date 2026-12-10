@@ -1,8 +1,3 @@
-// Utils
-
-// Next
-
-// Components
 import SectionGeneral from "../general/SectionGeneral";
 import GalleryMotion from "./GalleryMotion";
 
@@ -27,6 +22,7 @@ async function fetchGallery(): Promise<GalleryImg[]> {
     return img.slice(0, 7);
   } catch (error) {
     console.error("Could not fetch gallery:", error);
+
     return [];
   }
 }

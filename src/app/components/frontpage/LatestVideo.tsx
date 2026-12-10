@@ -57,7 +57,7 @@ function LatestVideo() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -50 }}
                 transition={{ duration: 0.3 }}
-                className="block md:aspect-[800/304] lg:aspect-[1200/608] aspect-[600/490] object-cover w-full"
+                className="block md:aspect-800/304 lg:aspect-1200/608 aspect-600/490] object-cover w-full"
               />
             </AnimatePresence>
             <span className="pointer-events-none absolute left-0 top-0 aspect-square h-16 [clip-path:polygon(0_0,100%_0,0_100%)] bg-accent1" />

@@ -15,7 +15,6 @@ const CommentForm = ({ eventId }) => {
   });
 
   const router = useRouter();
-
   const [formFields, setFormFields] = useState(initialCommentForm);
 
   useEffect(() => {
@@ -60,6 +59,7 @@ const CommentForm = ({ eventId }) => {
               </p>
             )}
           </div>
+
           <div>
             <input
               type="email"
@@ -85,6 +85,7 @@ const CommentForm = ({ eventId }) => {
             )}
           </div>
         </div>
+
         <div className="col-span-2 md:mt-2">
           <textarea
             name="content"
@@ -108,6 +109,7 @@ const CommentForm = ({ eventId }) => {
             </p>
           )}
         </div>
+
         <div className="col-span-2 grid w-full grid-cols-2 items-center mt-2">
           {state?.message && (
             <p className={state.success ? "text-text" : "text-accent1"}>
@@ -115,6 +117,7 @@ const CommentForm = ({ eventId }) => {
             </p>
           )}
         </div>
+
         <div className="flex justify-end mt-4">
           <Button
             type="submit"
@@ -124,6 +127,7 @@ const CommentForm = ({ eventId }) => {
             {isPending ? "Sending" : "Submit"}
           </Button>
         </div>
+
         <input type="hidden" name="eventId" value={eventId} />
       </form>
     </section>

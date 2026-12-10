@@ -1,15 +1,13 @@
 "use client";
-// Utils
 
-// Next
 import { useActivePath, navigation } from "@/app/helper";
 import { motion } from "motion/react";
 import { useState } from "react";
 import Link from "next/link";
 
-// Components
 import Logo from "./Logo";
 import BurgerMenu from "@/app/components/general/BurgerMenu";
+
 const MotionLink = motion.create(Link);
 
 const SquareBefore =
@@ -51,7 +49,6 @@ const AnimationLink = ({
         whileHover={active ? undefined : "hover"}
         whileFocus={active ? undefined : "hover"}
         onMouseEnter={() => setHovered(href)}
-        onMouseLeave={() => setHovered(null)}
         onFocus={() => setHovered(href)}
         onBlur={() => setHovered(null)}
         href={href}
@@ -130,7 +127,10 @@ export function NavItem() {
       className={`${SquareBefore} ${SquareAfter} relative flex w-full items-center justify-between gap-8 border border-accent1 px-12 py-5 md:py-1 lg:px-24 xl:px-40`}
     >
       <Logo />
-      <ul className="hidden shrink-0 list-none items-center gap-4 whitespace-nowrap text-sm font-bold md:flex lg:gap-6 lg:text-base xl:gap-10">
+      <ul
+        className="hidden shrink-0 list-none items-center gap-4 whitespace-nowrap text-sm font-bold md:flex lg:gap-6 lg:text-base xl:gap-10"
+        onMouseLeave={() => setHovered(null)}
+      >
         {navigation.map(({ href, name }) => (
           <AnimationLink
             key={href}

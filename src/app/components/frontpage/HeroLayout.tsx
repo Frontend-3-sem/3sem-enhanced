@@ -40,6 +40,7 @@ function Hero() {
             />
           )}
         </motion.div>
+
         <motion.div
           className="absolute inset-0 bg-background/70"
           initial={{ opacity: 0 }}
@@ -50,6 +51,7 @@ function Hero() {
             ease: [0.22, 1, 0.36, 1],
           }}
         />
+
         <div className="relative z-10 flex flex-col items-center">
           <LogoXL />
 
