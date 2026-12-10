@@ -9,11 +9,12 @@ import { Suspense } from "react";
 // Components
 import EventCard from "./EventCard";
 import ArrowButton from "../general/ArrowButton";
+import EventListFallback from "./EventListFallback";
 
 export default async function AllEvents({ page }) {
   return (
     <>
-      <Suspense key={page} fallback={<p>Loading events...</p>}>
+      <Suspense key={page} fallback={<EventListFallback />}>
         <FetchEvents page={page} />
       </Suspense>
     </>
