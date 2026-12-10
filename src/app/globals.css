@@ -9,6 +9,8 @@
   --subtle-text: oklch(82% 0 0);
   --form-placeholder: oklch(61.3% 0 0);
   --background: oklch(14% 0 0);
+  --fallback-img: oklch(26% 0 0);
+  --fallback-text: oklch(37.1% 0 0);
 
   --gradient: 118deg, var(--accent1) 7.75%, var(--accent2) 98.44%;
   --gradient-line:
@@ -60,6 +62,8 @@
   --color-subtle: var(--subtle);
   --color-subtle-text: var(--subtle-text);
   --color-form-placeholder: var(--form-placeholder);
+  --color-fallback-img: var(--fallback-img);
+  --color-fallback-text: var(--fallback-text);
   /* Fonts */
   --font-all: var(--font-ubuntu);
 }
@@ -166,7 +170,11 @@
 body {
   color: var(--text);
   font-family: var(--font-all);
-  --s: 10px; /* control the size*/
+  *::selection {
+    background-color: var(--accent1);
+    color: var(--text);
+  }
+  --s: 10px;
   --line: var(--background);
   --fill: #0b0b0b;
 
