@@ -2,6 +2,7 @@
 
 // Next
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 // Components
 import PageHeader from "@/app/components/general/PageHeader";
@@ -19,9 +20,10 @@ const Contact = () => {
   return (
     <>
       <Header />
-      <PageHeader title="Contact" />
-      <ContactFallback />
-      {/* <ContactForm /> */}
+      <Suspense fallback={<ContactFallback />}>
+        <PageHeader title="Contact" />
+      </Suspense>
+      <ContactForm />
     </>
   );
 };
