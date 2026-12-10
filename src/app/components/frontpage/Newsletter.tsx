@@ -39,18 +39,18 @@ const Newsletter = () => {
           </p>
           <form
             aria-labelledby="newsletter-heading"
-            className="pt-16 w-full md:flex md:justify-center"
+            className="pt-16 w-full md:flex md:flex-col md:items-center"
             action={postNewslettersAction}
           >
-            <div className="flex md:flex-row flex-col gap-8 md:max-w-3xl">
-              <div className="border-b-2 h-12 flex items-center w-full md:min-w-sm ">
+            <div className="flex md:flex-row flex-col gap-4 md:gap-8 md:max-w-3xl">
+              <div className="flex-col w-full md:min-w-sm">
                 <input
                   type="email"
                   name="email"
                   placeholder="Enter Your Email"
                   value={formFields.email}
                   onChange={handleChange}
-                  className="p-2 w-full focus:p-2"
+                  className="p-2 w-full focus:p-2 border-b-2 h-12 md:self-start mb-4"
                   aria-label="Your email"
                   aria-required="true"
                   aria-invalid={!!state.fieldErrors?.email?.[0]}
@@ -60,14 +60,16 @@ const Newsletter = () => {
                       : undefined
                   }
                 />
+                {state.fieldErrors?.email?.[0] && (
+                  <p id="newsletter-email-error" className="">
+                    {state.fieldErrors.email[0]}
+                  </p>
+                )}
               </div>
-              <Button type="submit" className="self-center">
+              <Button type="submit" className="md:self-start self-center">
                 {isPending ? "Subscribing" : "Subscribe"}
               </Button>
             </div>
-            {state.fieldErrors?.email?.[0] && (
-              <p id="newsletter-email-error">{state.fieldErrors.email[0]}</p>
-            )}
 
             <p
               role="status"

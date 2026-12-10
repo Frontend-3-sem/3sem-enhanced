@@ -51,8 +51,21 @@ const songs = [
     image: "/assets/content-img/cover7.jpg",
   },
 ];
-const VISIBLE_SONGS = 5;
-const maxStartIndex = songs.length - VISIBLE_SONGS;
+function useIsSmallScreen() {
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setIsSmallScreen(e.matches);
+    };
+    setIsSmallScreen(mql.matches);
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
+  }, []);
+  return isSmallScreen;
+}
 
 const AudioPlayer = () => {
   // AI brugt som sparringspartner og tutor i udvikling og forståelse af musikafspiller
@@ -69,6 +82,16 @@ const AudioPlayer = () => {
   const [volume, setVolume] = useState(1);
   const [activeSong, setActiveSong] = useState(0);
   const [startIndex, setStartIndex] = useState(0);
+  const VISIBLE_SONGS_DESK = 5;
+  const VISIBLE_SONGS_MOBILE = 1;
+  const isSmallScreen = useIsSmallScreen();
+  const VISIBLE_SONGS = isSmallScreen
+    ? VISIBLE_SONGS_MOBILE
+    : VISIBLE_SONGS_DESK;
+  const maxStartIndex = songs.length - VISIBLE_SONGS;
+  useEffect(() => {
+    setStartIndex(0);
+  }, [isSmallScreen]);
 
   const handlePlay = () => {
     if (audioRef.current.paused) {
@@ -132,8 +155,13 @@ const AudioPlayer = () => {
   };
 
   const handleImageClick = (index: number) => {
-    setIsPlaying(false);
-    setActiveSong(index);
+    if (activeSong === index) {
+      handlePlay();
+    } else {
+      setActiveSong(index);
+      audioRef.current.autoplay = true;
+      setIsPlaying(true);
+    }
   };
 
   const handleCarouselLeft = () => {
@@ -272,7 +300,7 @@ const AudioPlayer = () => {
             />
           </div>
 
-          <div className="flex w-full col-start-2">
+          <div className="flex px-6 md:px-0 md:w-full md:col-start-2 justify-center">
             {songs
               .slice(startIndex, startIndex + VISIBLE_SONGS)
               .map((song, index) => {
@@ -282,7 +310,7 @@ const AudioPlayer = () => {
                     aria-label={`Play ${song.title}`}
                     aria-pressed={index + startIndex === activeSong}
                     onClick={() => handleImageClick(index + startIndex)}
-                    className="w-1/5 stackcontainer overflow-hidden relative focus:outline-0"
+                    className="md:w-1/5 w-full stackcontainer overflow-hidden relative focus:outline-0"
                     variants={animations}
                     initial="rest"
                     animate="rest"
@@ -297,44 +325,89 @@ const AudioPlayer = () => {
                       height={200}
                       src={song.image}
                       alt=""
-                      className="w-full h-auto stackitem opacity-75"
+                      className="w-full h-auto stackitem"
                     />
+                    <motion.span
+                      className="absolute left-0 top-0 h-full w-full"
+                      variants={
+                        isSmallScreen
+                          ? {
+                              rest: { backgroundColor: "#00000000" },
+                              hover: { backgroundColor: "#00000000" },
+                            }
+                          : songs[activeSong].title === song.title &&
+                              !isSmallScreen
+                            ? {
+                                rest: { backgroundColor: "#00000000" },
+                                hover: { backgroundColor: "#00000000" },
+                              }
+                            : {
+                                rest: { backgroundColor: "#00000000" },
+                                hover: { backgroundColor: "#00000099" },
+                              }
+                      }
+                      transition={{ duration: 0.4 }}
+                    ></motion.span>
 
                     <motion.div
                       className=" flex justify-center stackitem cursor-pointer"
-                      variants={{
-                        rest: { y: "-50%" },
-                        hover: { y: "35%" },
-                      }}
+                      variants={
+                        isSmallScreen
+                          ? {
+                              rest: { y: "35%" },
+                            }
+                          : songs[activeSong].title === song.title &&
+                              !isSmallScreen
+                            ? { rest: { y: "35%" }, hover: { y: "35%" } }
+                            : { rest: { y: "-50%" }, hover: { y: "35%" } }
+                      }
                       transition={{ duration: 0.4 }}
                     >
-                      <FaRegCirclePlay className="absolute size-10 text-accent1 hover:text-text" />
+                      {isPlaying && songs[activeSong].title === song.title ? (
+                        <FaRegCirclePause className="absolute size-15 md:size-10 text-accent1 hover:text-text" />
+                      ) : (
+                        <FaRegCirclePlay className="absolute size-15 md:size-10 text-accent1 hover:text-text" />
+                      )}
                     </motion.div>
 
                     <motion.div
-                      className="stackitem w-full absolute bottom-0 left-0 origin-bottom h-fit p-6 pb-10 bg-background"
-                      variants={{
-                        rest: { y: "100%" },
-                        hover: { y: 0 },
-                      }}
+                      className="stackitem w-full absolute bottom-0 left-0 origin-bottom h-fit p-4 md:p-6 md:pb-10 bg-background"
+                      variants={
+                        isSmallScreen
+                          ? {
+                              rest: { y: 0 },
+                            }
+                          : songs[activeSong].title === song.title &&
+                              !isSmallScreen
+                            ? { rest: { y: 0 }, hover: { y: 0 } }
+                            : { rest: { y: "100%" }, hover: { y: 0 } }
+                      }
                       transition={{ duration: 0.4 }}
                     >
                       <p>{song.title}</p>
                     </motion.div>
                     <motion.span
                       className="absolute left-0 top-0 [clip-path:polygon(0%_0%,100%_0%,0%_100%)] bg-accent1 h-16 aspect-square"
-                      variants={{
-                        rest: { y: "-100%" },
-                        hover: { y: 0 },
-                      }}
+                      variants={
+                        isSmallScreen
+                          ? { rest: { y: 0 } }
+                          : songs[activeSong].title === song.title &&
+                              !isSmallScreen
+                            ? { rest: { y: 0 }, hover: { y: 0 } }
+                            : { rest: { y: "-100%" }, hover: { y: 0 } }
+                      }
                       transition={{ duration: 0.4 }}
                     ></motion.span>
                     <motion.span
                       className="absolute right-0 bottom-5 [clip-path:polygon(0%_100%,100%_0%,100%_100%)] bg-accent1 h-16 aspect-square origin-bottom"
-                      variants={{
-                        rest: { y: "130%" },
-                        hover: { y: "40%" },
-                      }}
+                      variants={
+                        isSmallScreen
+                          ? { rest: { y: "40%" } }
+                          : songs[activeSong].title === song.title &&
+                              !isSmallScreen
+                            ? { rest: { y: "40%" }, hover: { y: "40%" } }
+                            : { rest: { y: "130%" }, hover: { y: "40%" } }
+                      }
                       transition={{ duration: 0.4 }}
                     ></motion.span>
                   </motion.button>
