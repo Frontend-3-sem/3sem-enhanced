@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 
 export default async function deleteComment(formData) {
   const id = formData.get("id");
@@ -25,5 +25,5 @@ export default async function deleteComment(formData) {
     throw new Error(`Failed to delete comment (${response.status})`);
   }
 
-  revalidatePath("/event/[slug]", "page");
+  updateTag(`comments-${eventId}`);
 }

@@ -141,7 +141,7 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                   <button
                     type="button"
                     aria-label="Close image"
-                    className="absolute z-30 p-3 sm:p-5 cursor-pointer hover:text-accent1 focus-visible:text-accent1
+                    className="absolute z-30 p-3 sm:p-5 cursor-pointer hover:text-accent1 focus:outline-none focus-visible:text-accent1
                     top-0 right-0"
                     onClick={() => setIsOpen(false)}
                   >
@@ -181,7 +181,11 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                   <p className="opacity-70 mt-2">{current.text}</p>
 
                   <div className="self-end my-3">
-                    <Button type="button" variant="primary" disabled>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      aria-disabled="true"
+                    >
                       Read more
                     </Button>
                   </div>

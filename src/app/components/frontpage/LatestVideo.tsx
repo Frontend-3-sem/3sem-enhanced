@@ -39,12 +39,7 @@ function LatestVideo() {
         </div>
 
         <div className="full-bleed mb-10 grid grid-cols-subgrid">
-          <ArrowButton
-            onClick={prev}
-            variant="left"
-            className="self-center md:mr-4 z-20 bg-black/50 col-start-1 justify-self-end"
-          />
-          <div className="relative col-start-2 mb-5">
+          <div className="relative col-start-2 row-start-1 mb-5">
             <AnimatePresence mode="wait">
               <motion.video
                 key={videos[index].src}
@@ -57,18 +52,24 @@ function LatestVideo() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -50 }}
                 transition={{ duration: 0.3 }}
-                className="block md:aspect-800/304 lg:aspect-1200/608 aspect-600/490] object-cover w-full"
+                className="block md:aspect-800/304 lg:aspect-1200/608 aspect-600/490 object-cover w-full"
               />
             </AnimatePresence>
             <span className="pointer-events-none absolute left-0 top-0 aspect-square h-16 [clip-path:polygon(0_0,100%_0,0_100%)] bg-accent1" />
             <span className="pointer-events-none absolute bottom-0 right-0 aspect-square h-16 [clip-path:polygon(0_100%,100%_0,100%_100%)] bg-accent1" />
           </div>
-
-          <ArrowButton
-            onClick={next}
-            variant="right"
-            className="self-center md:ml-4 z-20 bg-black/50 col-start-3"
-          />
+          <div className="col-start-2 row-start-2 flex justify-center gap-5 md:contents">
+            <ArrowButton
+              onClick={prev}
+              variant="left"
+              className="self-center md:mr-4 z-20 bg-black/50 col-start-1 justify-self-end"
+            />
+            <ArrowButton
+              onClick={next}
+              variant="right"
+              className="self-center md:ml-4 z-20 bg-black/50 col-start-3"
+            />
+          </div>
 
           <p aria-live="polite" className="sr-only">
             Video {index + 1} of {videos.length}: {videos[index].label}
