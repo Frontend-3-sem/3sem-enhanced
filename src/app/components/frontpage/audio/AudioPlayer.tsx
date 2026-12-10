@@ -165,7 +165,10 @@ const AudioPlayer = () => {
   };
   return (
     <>
-      <SectionGeneral title="Night Club Track" className="bg-background">
+      <SectionGeneral
+        title="Night Club Track"
+        className="bg-background page-grid"
+      >
         <audio
           ref={audioRef}
           onTimeUpdate={handleTimeChange}
@@ -259,17 +262,17 @@ const AudioPlayer = () => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row w-full justify-between gap-4 mt-0">
-          <div className="hidden md:flex md:flex-col md:justify-center">
+        <div className="flex flex-col w-full justify-between mt-0 md:grid md:grid-cols-subgrid full-bleed">
+          <div className="hidden md:flex justify-end md:mr-4 items-center col-start-1">
             <ArrowButton
               onClick={handleCarouselLeft}
               disabled={isDisabledLeft}
               variant="left"
-              className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+              className={` ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
             />
           </div>
 
-          <div className="flex w-full">
+          <div className="flex w-full col-start-2">
             {songs
               .slice(startIndex, startIndex + VISIBLE_SONGS)
               .map((song, index) => {
@@ -338,20 +341,20 @@ const AudioPlayer = () => {
                 );
               })}
           </div>
-          <div className="flex gap-6 justify-center md:gap-0">
+          <div className="flex gap-6 justify-center md:justify-start md:ml-4 md:gap-0 col-start-3">
             <div className="md:hidden flex flex-col items-center">
               <ArrowButton
                 onClick={handleCarouselLeft}
                 disabled={isDisabledLeft}
                 variant="left"
-                className={`${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+                className={`self-center ${isDisabledLeft ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
               />
             </div>
             <ArrowButton
               onClick={handleCarouselRight}
               disabled={isDisabledRight}
               variant="right"
-              className={`${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
+              className={`self-center ${isDisabledRight ? "opacity-25 cursor-default hover:text-text hover:border-text" : "cursor-pointer hover:text-accent1"}`}
             />
           </div>
         </div>

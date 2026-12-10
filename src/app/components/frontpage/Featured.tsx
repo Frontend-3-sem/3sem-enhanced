@@ -7,7 +7,7 @@ const Featured = () => {
   return (
     <>
       <SectionGeneral
-        className="bg-background bg-[url(/assets/bg/slider_bg_overlay.png)] bg-cover"
+        className="bg-background bg-[url(/assets/bg/slider_bg_overlay.webp)] bg-cover"
         title="Featured Events"
       >
         <Suspense fallback={<p>Loading featured events...</p>}>
