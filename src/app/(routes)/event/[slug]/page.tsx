@@ -44,6 +44,7 @@ type CommentData = {
 async function fetchEvent(slug: string): Promise<EventData | null> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
+    { next: { revalidate: 60 } },
   );
 
   if (response.status === 404) return null;
@@ -56,7 +57,7 @@ async function fetchEvent(slug: string): Promise<EventData | null> {
 async function fetchComments(eventId: number): Promise<CommentData[]> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/comments?eventId=${eventId}`,
-    { cache: "no-store" },
+    { next: { tags: [`comments-${eventId}`] } },
   );
 
   if (!response.ok) return [];

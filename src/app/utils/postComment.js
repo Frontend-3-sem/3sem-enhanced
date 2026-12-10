@@ -1,6 +1,8 @@
 "use server";
 import * as z from "zod";
+import { updateTag } from "next/cache";
 import { Comment } from "../schema/commentSchema";
+
 const postComment = async (previousState, formData) => {
   try {
     const commentData = Comment.parse({
@@ -9,8 +11,10 @@ const postComment = async (previousState, formData) => {
       content: formData.get("content"),
     });
 
+    const eventId = Number(formData.get("eventId"));
+
     const payload = {
-      eventId: Number(formData.get("eventId")),
+      eventId,
       name: commentData.name,
       content: commentData.content,
       date: new Date().toISOString(),
@@ -24,6 +28,7 @@ const postComment = async (previousState, formData) => {
         body: JSON.stringify(payload),
       },
     );
+
     if (!response.ok) {
       if (response.status === 409) {
         return {
@@ -34,12 +39,14 @@ const postComment = async (previousState, formData) => {
 
       const body = await response.text();
       console.log("Comment failed:", response.status, body);
+
       return {
         success: false,
         message: "We couldn't add your comment. Please try again.",
       };
     }
-    console.log(`Response status: ${response.status}`);
+    updateTag(`comments-${eventId}`);
+
     return {
       success: true,
       message: "Your comment has been added.",
@@ -54,6 +61,7 @@ const postComment = async (previousState, formData) => {
     }
 
     console.log(error.message);
+
     return {
       success: false,
       message: "We couldn't add your comment. Please try again.",

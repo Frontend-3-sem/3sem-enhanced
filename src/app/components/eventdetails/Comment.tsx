@@ -1,5 +1,5 @@
 import deleteComment from "@/app/utils/deleteComment";
-import { FaX } from "react-icons/fa6";
+import * as motion from "motion/react-client";
 
 type CommentType = {
   id: number;
@@ -15,7 +15,12 @@ const Comment = ({ id, eventId, name, date, content }: CommentType) => {
   const canDelete = id > LAST_COMMENT_ID;
 
   return (
-    <article className="pt-8 pb-8">
+    <motion.article
+      className="pt-8 pb-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="flex justify-between items-end max-w-3xl">
         <p className="m-0">
           {name} - <span className="text-accent1">Posted {date}</span>
@@ -48,7 +53,7 @@ const Comment = ({ id, eventId, name, date, content }: CommentType) => {
       </div>
 
       <p className="text-subtle-text mt-5 max-w-3xl">{content}</p>
-    </article>
+    </motion.article>
   );
 };
 

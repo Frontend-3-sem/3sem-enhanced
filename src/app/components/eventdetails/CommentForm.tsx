@@ -4,7 +4,6 @@ import { initialCommentForm } from "@/app/schema/commentSchema";
 import postComment from "@/app/utils/postComment";
 
 import { useActionState, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 
 import Button from "../general/Button";
 
@@ -14,15 +13,13 @@ const CommentForm = ({ eventId }) => {
     message: "",
   });
 
-  const router = useRouter();
   const [formFields, setFormFields] = useState(initialCommentForm);
 
   useEffect(() => {
     if (state.success) {
       setFormFields(initialCommentForm);
-      router.refresh();
     }
-  }, [state.success, router]);
+  }, [state]);
 
   function handleChange(event) {
     const { name, value } = event.target;
