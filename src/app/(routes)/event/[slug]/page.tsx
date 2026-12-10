@@ -5,6 +5,7 @@ import formatTime from "@/app/utils/formatTime";
 import { Suspense } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Metadata } from "next";
 
 import PageHeader from "@/app/components/general/PageHeader";
 import EventDetails from "@/app/components/eventdetails/EventDetails";
@@ -12,22 +13,47 @@ import Comment from "@/app/components/eventdetails/Comment";
 import CommentForm from "@/app/components/eventdetails/CommentForm";
 import SkeletonEvent from "@/components/ui/skeletonEvent";
 import Header from "@/app/components/general/Header";
-import { Metadata } from "next";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-async function fetchEvent(slug: string) {
+type EventData = {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  lineup: string[];
+  ageLimit: number;
+  price: number;
+  date: string;
+  doorsOpen: string;
+  location: string;
+  heroAsset: { url: string; width: number; height: number; alt: string };
+  schedule: { time: string; label: string }[];
+};
+
+type CommentData = {
+  id: number;
+  name: string;
+  date: string;
+  content: string;
+};
+
+async function fetchEvent(slug: string): Promise<EventData | null> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
   );
 
-  if (!response.ok) return null;
+  if (response.status === 404) return null;
+  if (!response.ok)
+    throw new Error(`Failed to fetch event: ${response.status}`);
+
   return response.json();
 }
 
-async function fetchComments(eventId: number) {
+async function fetchComments(eventId: number): Promise<CommentData[]> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/comments?eventId=${eventId}`,
     { cache: "no-store" },
@@ -40,6 +66,7 @@ async function fetchComments(eventId: number) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
   const event = await fetchEvent(slug);
+
   if (!event) return { title: "Event not found" };
 
   return {
@@ -60,22 +87,24 @@ export default async function EventPage({ params }: Props) {
 
 async function EventContent({ slug }: { slug: string }) {
   const event = await fetchEvent(slug);
+
   if (!event) notFound();
-  const comments = await fetchComments(event.id);
 
   return (
     <>
       <Header />
       <PageHeader title={event.title} />
+
       <div className="page-grid pb-12 lg:pb-24">
         <Image
           width={event.heroAsset.width}
           height={event.heroAsset.height}
-          loading="eager"
+          priority
           src={`${process.env.NEXT_PUBLIC_API_URL}${event.heroAsset.url}`}
           alt={event.heroAsset.alt}
           className="w-full aspect-21/8 object-top object-cover"
         />
+
         <div className="mt-10">
           {event.schedule.map((item) => (
             <div key={item.time} className="flex gap-4">
@@ -84,6 +113,7 @@ async function EventContent({ slug }: { slug: string }) {
             </div>
           ))}
         </div>
+
         <h3 className="mt-10 mb-4">{event.category}</h3>
         <h3>{event.lineup.join(" - ")}</h3>
 
@@ -99,26 +129,42 @@ async function EventContent({ slug }: { slug: string }) {
           location={event.location}
           description={event.description}
         />
-        <section className="mt-20 md:mt-30">
-          <h3 className="font-extrabold mb-2">
-            {comments.length} {comments.length === 1 ? "comment" : "comments"}
-          </h3>
-          <div className="flex flex-col divide-y divide-subtle max-w-3xl">
-            {comments.map((comment) => (
-              <Comment
-                key={comment.id}
-                id={comment.id}
-                eventId={event.id}
-                name={comment.name}
-                date={formatYear(comment.date)}
-                content={comment.content}
-              />
-            ))}
-          </div>
-          <h2 className="pt-10 pb-8 md:w-2/3">Leave a comment</h2>
-          <CommentForm eventId={event.id} />
-        </section>
+        <Suspense
+          fallback={<p className="text-subtle-text">Loading comments...</p>}
+        >
+          <Comments eventId={event.id} />
+        </Suspense>
       </div>
+    </>
+  );
+}
+
+async function Comments({ eventId }: { eventId: number }) {
+  const comments = await fetchComments(eventId);
+
+  return (
+    <>
+      <section className="mt-30 md:mt-40">
+        <h3 className="font-extrabold mb-2">
+          {comments.length} {comments.length === 1 ? "comment" : "comments"}
+        </h3>
+
+        <div className="flex flex-col divide-y divide-subtle max-w-3xl">
+          {comments.map((comment) => (
+            <Comment
+              key={comment.id}
+              id={comment.id}
+              eventId={eventId}
+              name={comment.name}
+              date={formatYear(comment.date)}
+              content={comment.content}
+            />
+          ))}
+        </div>
+
+        <h2 className="pt-10 pb-8 md:w-2/3">Leave a comment</h2>
+        <CommentForm eventId={eventId} />
+      </section>
     </>
   );
 }

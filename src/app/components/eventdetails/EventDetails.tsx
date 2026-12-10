@@ -1,10 +1,4 @@
-// Utils
-
-// Next
-
 import Button from "../general/Button";
-
-// Components
 
 const EventDetails = ({
   slug,
@@ -34,6 +28,7 @@ const EventDetails = ({
         </p>
         <p className="text-accent1 py-2 md:py-0">{start}</p>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] mt-3">
         <p className="text-subtle-text mb-5 max-w-xl">{description}</p>
         <div className="mt-0 flex flex-col items-start md:items-end gap-5">
