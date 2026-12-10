@@ -39,10 +39,10 @@ const Newsletter = () => {
           </p>
           <form
             aria-labelledby="newsletter-heading"
-            className="pt-16 w-full"
+            className="pt-16 w-full md:flex md:justify-center"
             action={postNewslettersAction}
           >
-            <div className="flex md:flex-row flex-col gap-8">
+            <div className="flex md:flex-row flex-col gap-8 md:max-w-3xl">
               <div className="border-b-2 h-12 flex items-center w-full md:min-w-sm ">
                 <input
                   type="email"

@@ -13,13 +13,13 @@ const ArrowButton = ({
     left: {
       element: (
         <button
-          className="focus:outline-0 group"
+          className={`focus:outline-0 group h-fit ${className}`}
           disabled={disabled}
           onClick={onClick}
           aria-label="Previous"
         >
           <FaCaretLeft
-            className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text p-1 size-7 md:size-10 md:p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
+            className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text p-1 size-7 md:size-10 md:p-2 hover:text-accent1 hover:border-accent1 ${className} ${disabled ? "" : "group-hover:cursor-pointer"}`}
           />
         </button>
       ),
@@ -27,13 +27,13 @@ const ArrowButton = ({
     right: {
       element: (
         <button
-          className="focus:outline-0 group"
+          className={`focus:outline-0 group h-fit ${className}`}
           disabled={disabled}
           onClick={onClick}
           aria-label="Next"
         >
           <FaCaretRight
-            className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text p-1 size-7 md:size-10 md:p-2 hover:text-accent1 hover:border-accent1 hover:cursor-pointer ${className}`}
+            className={`group-focus:text-accent1 group-focus:border-accent1 border-solid border-2 border-text p-1 size-7 md:size-10 md:p-2 hover:text-accent1 hover:border-accent1 ${className} ${disabled ? "" : "group-hover:cursor-pointer"}`}
           />
         </button>
       ),
@@ -42,7 +42,7 @@ const ArrowButton = ({
       element: (
         <Link
           href={href}
-          className="focus:outline-0 group"
+          className="focus:outline-0 group h-fit"
           onClick={onClick}
           aria-label="Previous"
         >
@@ -56,7 +56,7 @@ const ArrowButton = ({
       element: (
         <Link
           href={href}
-          className="focus:outline-0 group"
+          className="focus:outline-0 group h-fit"
           onClick={onClick}
           aria-label="Next"
         >

@@ -39,9 +39,9 @@ function LatestVideo() {
           <ArrowButton
             onClick={prev}
             variant="left"
-            className="z-20 bg-black/50 col-start-1 justify-self-end"
+            className="self-center md:mr-4 z-20 bg-black/50 col-start-1 justify-self-end"
           />
-          <div className="relative col-start-2 mb-5 mx-3 md:mx-6">
+          <div className="relative col-start-2 mb-5">
             <AnimatePresence mode="wait">
               <motion.video
                 key={videos[index].src}
@@ -61,7 +61,7 @@ function LatestVideo() {
           <ArrowButton
             onClick={next}
             variant="right"
-            className="z-20 bg-black/50 col-start-3"
+            className="self-center md:ml-4 z-20 bg-black/50 col-start-3"
           />
 
           <p aria-live="polite" className="sr-only">

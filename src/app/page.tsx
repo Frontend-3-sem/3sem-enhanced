@@ -1,12 +1,12 @@
 import Hero from "./components/frontpage/HeroLayout";
 import Welcome from "./components/frontpage/Welcome";
 import Featured from "./components/frontpage/Featured";
-import People from "./components/frontpage/People";
 import Newsletter from "./components/frontpage/Newsletter";
 import GalleryCard from "./components/frontpage/Gallery";
 import LatestVideo from "./components/frontpage/LatestVideo";
 import Header from "./components/general/Header";
 import AudioPlayer from "./components/frontpage/audio/AudioPlayer";
+import Testimonials from "./components/frontpage/Testimonials";
 import { Suspense } from "react";
 
 export default function Home() {
@@ -21,7 +21,7 @@ export default function Home() {
       </Suspense>
       <AudioPlayer />
       <LatestVideo />
-      <People />
+      <Testimonials />
       <Newsletter />
     </>
   );
