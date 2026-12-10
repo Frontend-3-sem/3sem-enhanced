@@ -25,5 +25,5 @@ export default async function deleteComment(formData) {
     throw new Error(`Failed to delete comment (${response.status})`);
   }
 
-  revalidatePath(`/event/${eventId}`);
+  revalidatePath("/event/[slug]", "page");
 }

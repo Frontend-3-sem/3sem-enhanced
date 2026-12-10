@@ -35,9 +35,9 @@ const CommentForm = ({ eventId }) => {
   }
 
   return (
-    <section className="flex flex-col pb-16">
+    <section className="flex flex-col">
       <form action={postCommentAction}>
-        <div className="grid grid-cols-2 gap-x-5 py-4">
+        <div className="grid sm:grid-cols-2 gap-5 pb-5 sm:gap-x-5 sm:pb-3">
           <div>
             <input
               type="text"
@@ -85,7 +85,7 @@ const CommentForm = ({ eventId }) => {
             )}
           </div>
         </div>
-        <div className="col-span-2 mt-2">
+        <div className="col-span-2 md:mt-2">
           <textarea
             name="content"
             id="content"
@@ -103,12 +103,12 @@ const CommentForm = ({ eventId }) => {
             }
           />
           {state.fieldErrors?.content?.[0] && (
-            <p id="comment-content-error" className="text-accent1">
+            <p id="comment-content-error" className="text-accent1 mt-2">
               {state.fieldErrors.content[0]}
             </p>
           )}
         </div>
-        <div className="col-span-2 grid w-full grid-cols-2 items-center mt-4">
+        <div className="col-span-2 grid w-full grid-cols-2 items-center mt-2">
           {state?.message && (
             <p className={state.success ? "text-text" : "text-accent1"}>
               {state.message}
@@ -116,7 +116,11 @@ const CommentForm = ({ eventId }) => {
           )}
         </div>
         <div className="flex justify-end mt-4">
-          <Button type="submit" className="col-start-2 justify-self-end">
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="col-start-2 justify-self-end"
+          >
             {isPending ? "Sending" : "Submit"}
           </Button>
         </div>
