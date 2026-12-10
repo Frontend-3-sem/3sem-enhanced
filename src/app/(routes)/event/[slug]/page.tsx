@@ -100,7 +100,7 @@ async function EventContent({ slug }: { slug: string }) {
           description={event.description}
         />
         <section className="mt-20 md:mt-30">
-          <h3 className="font-extrabold">
+          <h3 className="font-extrabold mb-2">
             {comments.length} {comments.length === 1 ? "comment" : "comments"}
           </h3>
           <div className="flex flex-col divide-y divide-subtle max-w-3xl">
@@ -115,7 +115,7 @@ async function EventContent({ slug }: { slug: string }) {
               />
             ))}
           </div>
-          <h2 className="pb-8 pt-8 md:pb-0">Leave a comment</h2>
+          <h2 className="pt-10 pb-8 md:w-2/3">Leave a comment</h2>
           <CommentForm eventId={event.id} />
         </section>
       </div>

@@ -9,26 +9,32 @@ type CommentType = {
   content: string;
 };
 
+const LAST_COMMENT_ID = 6;
+
 const Comment = ({ id, eventId, name, date, content }: CommentType) => {
+  const canDelete = id > LAST_COMMENT_ID;
+
   return (
-    <article className="mt-8 pb-8 md:pb-16">
-      <div className="flex justify-between max-w-3xl align-bottom">
-        <p className="m-0 mt-12">
+    <article className="pt-8 pb-8">
+      <div className="flex justify-between items-end max-w-3xl">
+        <p className="m-0">
           {name} - <span className="text-accent1">Posted {date}</span>
         </p>
-        <form action={deleteComment} className="flex align-bottom">
-          <input type="hidden" name="id" value={id} />
-          <input type="hidden" name="eventId" value={eventId} />
-          <button
-            type="submit"
-            aria-label={`Delete comment by ${name}`}
-            className="text-text hover:text-accent1 cursor-pointer focus:outline-0 focus:text-accent1"
-          >
-            <FaX className="size-4" />
-          </button>
-        </form>
+        {canDelete && (
+          <form action={deleteComment} className="flex align-bottom">
+            <input type="hidden" name="id" value={id} />
+            <input type="hidden" name="eventId" value={eventId} />
+            <button
+              type="submit"
+              aria-label={`Delete comment by ${name}`}
+              className="text-text hover:text-accent1 cursor-pointer focus:outline-0 focus:text-accent1"
+            >
+              <FaX className="size-4" />
+            </button>
+          </form>
+        )}
       </div>
-      <p className="text-subtle-text mb-5 mt-5 max-w-3xl">{content}</p>
+      <p className="text-subtle-text mt-5 max-w-3xl">{content}</p>
     </article>
   );
 };
