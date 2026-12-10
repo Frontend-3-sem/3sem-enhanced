@@ -1,3 +1,8 @@
+// Utils
+import formatDate from "@/app/utils/formatDate";
+import formatTime from "@/app/utils/formatTime";
+
+// Components
 import {
   Select,
   SelectContent,
@@ -6,8 +11,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import formatDate from "@/app/utils/formatDate";
-import formatTime from "@/app/utils/formatTime";
 
 const EventSelect = ({
   value,

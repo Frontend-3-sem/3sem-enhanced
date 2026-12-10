@@ -9,11 +9,7 @@ export const Comment = z.object({
       /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u,
       "Name can't contain numbers or special characters",
     ),
-  email: z
-    .string()
-    .includes("@", "Enter a valid email")
-    .trim()
-    .min(1, "Enter your email"),
+  email: z.email("Please enter a valid email"),
   content: z
     .string()
     .trim()

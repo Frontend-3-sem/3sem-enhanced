@@ -1,4 +1,5 @@
 "use server";
+// Utils
 import * as z from "zod";
 import { Contact } from "../schema/contactSchema";
 const postContact = async (previousState, formData) => {
@@ -25,10 +26,10 @@ const postContact = async (previousState, formData) => {
         };
       }
       const body = await response.text();
-      console.log("API-svar:");
-      throw new Error(`Response status !!!!!!!!!!!!!!!!!!!: ${body}`);
+
+      throw new Error(`Response status: ${response.status}`);
     }
-    console.log(`Response status: ${response.status}`);
+
     return {
       success: true,
       message: "Your message has been sent.",
@@ -42,7 +43,6 @@ const postContact = async (previousState, formData) => {
       };
     }
 
-    console.log(error.message);
     return {
       success: false,
       message: error.message,

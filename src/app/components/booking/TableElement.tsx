@@ -1,9 +1,6 @@
-// Utils
-
-// Next
+// Next / React
 import Image from "next/image";
 
-// Components
 const TableElement = ({
   capacity,
   tableId,

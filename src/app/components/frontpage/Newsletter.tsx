@@ -1,8 +1,13 @@
 "use client";
+// Utils
 import postNewsletters from "@/app/utils/postNewsletters";
+import { initialEmail } from "@/app/schema/newsletterSchema";
+
+// Next / React
 import { useActionState } from "react";
 import { useState, useEffect } from "react";
-import { initialEmail } from "@/app/schema/newsletterSchema";
+
+// Components
 import Button from "../general/Button";
 const Newsletter = () => {
   const [state, postNewslettersAction, isPending] = useActionState(

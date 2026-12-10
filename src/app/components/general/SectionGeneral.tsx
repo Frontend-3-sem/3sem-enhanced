@@ -1,9 +1,5 @@
-// Utils
-
-// Next
+// Next / React
 import { useId } from "react";
-
-// Components
 
 const SectionGeneral = ({
   title,

@@ -2,13 +2,13 @@
 // Utils
 import { motion } from "motion/react";
 
+// Next / React
 import Link from "next/link";
 import { ReactNode } from "react";
-// Next
 
 // Components
-
 const MotionLink = motion.create(Link);
+
 type ButtonProps = {
   children: ReactNode;
   className?: string;

@@ -1,3 +1,4 @@
+// Components
 import Button from "./components/general/Button";
 
 export default function NotFound() {

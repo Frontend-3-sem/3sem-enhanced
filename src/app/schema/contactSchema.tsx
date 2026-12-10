@@ -8,11 +8,7 @@ export const Contact = z.object({
       "Name can't contain numbers or special characters",
     )
     .trim(),
-  email: z
-    .string()
-    .includes("@", "Enter a valid email")
-    .trim()
-    .min(1, "Enter your email"),
+  email: z.email("Please enter a valid email"),
   content: z.string().trim().min(10, "Write a descriptive message"),
   date: z.iso.datetime(),
 });

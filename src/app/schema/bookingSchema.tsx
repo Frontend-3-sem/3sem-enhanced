@@ -9,11 +9,7 @@ export const Booking = z.object({
       /^[\p{L}\p{M}]+(?:[ '’-][\p{L}\p{M}]+)*$/u,
       "Name can't contain numbers or special characters",
     ),
-  email: z
-    .string()
-    .includes("@", "Enter a valid email")
-    .trim()
-    .min(1, "Enter your email"),
+  email: z.email("Please enter a valid email"),
   table: z.coerce.number().min(1, "Choose a table number"),
   guests: z.coerce.number().min(1, "Enter number of guests"),
   eventId: z.coerce.number().min(1, "Choose an Event"),
@@ -24,7 +20,7 @@ export const Booking = z.object({
   content: z.string().trim(),
   date: z.iso.datetime({
     offset: true,
-    error: "Choose an valid date and time",
+    error: "Choose a valid date and time",
   }),
 });
 
