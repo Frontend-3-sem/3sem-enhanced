@@ -82,6 +82,8 @@ function GalleryMotion({ images, index, className = "" }: Props) {
             alt={thumb.alt}
             width={thumb.width}
             height={thumb.height}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            quality={70}
             className="h-full w-full object-cover"
           />
         </motion.div>
