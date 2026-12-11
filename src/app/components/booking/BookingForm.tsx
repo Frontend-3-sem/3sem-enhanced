@@ -190,6 +190,7 @@ const BookingForm = ({ events, tables, reservations }) => {
                 name="guests"
                 placeholder="Number of Guests"
                 max="8"
+                min="1"
                 value={formFields.guests}
                 onChange={handleChange}
                 className="p-4 w-full border border-text hover:border-accent1 focus:outline-0 focus:border-accent1"
