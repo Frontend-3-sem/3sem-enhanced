@@ -24,7 +24,8 @@ const LogoXL = () => {
             height={500}
             src="/nightclub_logo.svg"
             alt="Nightclub"
-            priority
+            preload
+            fetchPriority="high"
             className={`h-auto ${sizes}`}
           />
         </motion.h1>
@@ -40,7 +41,6 @@ const LogoXL = () => {
           height={500}
           src="/tagline.svg"
           alt="Have a good time"
-          loading="eager"
           className={`h-auto mt-3 ${sizes}`}
         />
         <Image
@@ -48,7 +48,6 @@ const LogoXL = () => {
           height={500}
           src="/assets/bottom_line.png"
           alt=""
-          loading="eager"
           className={`h-auto mt-2 ${sizes}`}
         />
       </motion.div>
