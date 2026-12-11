@@ -55,7 +55,7 @@ const FetchEvents = async ({ page }) => {
           <Link
             aria-label="Page 1"
             aria-current={page === 1 ? "page" : undefined}
-            className={` m-0 hover:underline ${page === 1 ? "underline" : ""}`}
+            className={` m-0 hover:underline decoration-accent1 ${page === 1 ? "underline decoration-accent1" : ""}`}
             href={`?page=1`}
           >
             1
@@ -63,7 +63,7 @@ const FetchEvents = async ({ page }) => {
           <Link
             aria-label="Page 2"
             aria-current={page === 2 ? "page" : undefined}
-            className={`hover:underline m-0 ${page === 2 ? "underline" : ""}`}
+            className={`hover:underline decoration-accent1 m-0 ${page === 2 ? "underline decoration-accent1" : ""}`}
             href={`?page=2`}
           >
             2
@@ -71,7 +71,7 @@ const FetchEvents = async ({ page }) => {
           <Link
             aria-label="Page 3"
             aria-current={page === 3 ? "page" : undefined}
-            className={`hover:underline m-0 ${page === 3 ? "underline" : ""}`}
+            className={`hover:underline decoration-accent1 m-0 ${page === 3 ? "underline decoration-accent1" : ""}`}
             href={`?page=3`}
           >
             3
