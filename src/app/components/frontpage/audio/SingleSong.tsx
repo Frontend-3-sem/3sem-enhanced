@@ -76,7 +76,7 @@ const SingleSong = ({
           variants={
             isSmallScreen
               ? {
-                  rest: { y: "35%" },
+                  rest: { y: "45%" },
                 }
               : songs[activeSong].title === title && !isSmallScreen
                 ? { rest: { y: "35%" }, hover: { y: "35%" } }
