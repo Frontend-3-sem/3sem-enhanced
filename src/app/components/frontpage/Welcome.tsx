@@ -5,8 +5,7 @@
 // Next
 import { motion } from "motion/react";
 import Image from "next/image";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 
 // Components
 import SectionGeneral from "../general/SectionGeneral";
@@ -71,11 +70,12 @@ function WelcomeHover({
 }) {
   const isTouch = useIsTouch();
   const [inView, setInView] = useState(false);
+  const titleId = useId();
 
   return (
     <motion.article
       tabIndex={0}
-      aria-labelledby={`welcome-${title}`}
+      aria-labelledby={titleId}
       className="group relative overflow-hidden"
       initial="rest"
       whileHover="hover"
@@ -145,7 +145,10 @@ function WelcomeHover({
           className="shrink-0 border-2 border-accent1 rounded-xs aspect-square size-14 mb-5 text-accent1 py-4"
         />
 
-        <p className="text-center font-medium uppercase text-base md:text-lg">
+        <p
+          className="text-center font-medium uppercase text-base md:text-lg"
+          id={titleId}
+        >
           {title}
         </p>
 

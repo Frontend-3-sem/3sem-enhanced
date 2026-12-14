@@ -108,12 +108,6 @@ function GalleryMotion({ images, index, className = "" }: Props) {
           e.preventDefault();
           setIsOpen(false);
         }}
-
-        onClick={(e) => {
-          if (e.target === dialogRef.current) {
-            setIsOpen(false);
-          }
-        }}
       >
         <AnimatePresence>
           {isOpen && (
@@ -129,7 +123,6 @@ function GalleryMotion({ images, index, className = "" }: Props) {
                 exit={{ scale: 0.9 }}
                 transition={{ duration: 0.3 }}
                 className="relative mx-0 md:mx-20 max-w-3xl flex-1 flex-col max-h-full bg-black"
-                onClick={(e) => e.stopPropagation()}
               >
                 <div className="relative aspect-5/3">
                   <Image

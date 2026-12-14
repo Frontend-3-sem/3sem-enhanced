@@ -1,5 +1,18 @@
 import Button from "../general/Button";
 
+type EventDetailsProps = {
+  slug: string;
+  id: number;
+  ageLimit: number;
+  time: string;
+  price: number;
+  date: string;
+  open: string;
+  location: string;
+  description: string;
+  start: string;
+};
+
 const EventDetails = ({
   slug,
   id,
@@ -11,7 +24,7 @@ const EventDetails = ({
   location,
   description,
   start,
-}) => {
+}: EventDetailsProps) => {
   return (
     <article className="grid">
       <div className="flex flex-wrap items-center my-6">
